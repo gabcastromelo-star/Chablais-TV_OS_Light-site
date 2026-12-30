@@ -1,0 +1,20 @@
+/* page introuvable : une TV débranchée. Viser le bouton (ou la TV) la rebranche et allume l'accueil de l'OS */
+.perdue{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:calc(100vh - 260px);padding:clamp(28px,4vw,56px) max(4vw,16px);text-align:center}
+.tele{display:block;width:min(760px,100%,88vh)}
+.tele svg{display:block;width:100%;height:auto}
+.n404{font-size:200px;font-weight:850;letter-spacing:-.04em;fill:#f3f7f1;animation:saut 5s steps(1) infinite}
+.neige{animation:neige .5s steps(1) infinite}
+.sol{stroke:var(--encre);opacity:.18;stroke-width:4;stroke-linecap:round}
+.cable{fill:none;stroke:var(--encre);opacity:.75;stroke-width:7;stroke-linecap:round}
+.broche{stroke:#b9c4bd;stroke-width:4;stroke-linecap:round}
+.prise{fill:#ec6b1c}.mur{fill:#8fa79a}.led{fill:#c0392b;transition:fill .15s .3s}
+.cordon{transition:transform .3s cubic-bezier(.5,0,.3,1.3)}
+.accueil{opacity:0;transition:opacity .35s .35s}
+.perdue:has(a:hover,a:focus-visible) .cordon{transform:translateX(40px)}
+.perdue:has(a:hover,a:focus-visible) .led{fill:#46d48a}
+.perdue:has(a:hover,a:focus-visible) .accueil{opacity:1}
+.perdue h1{margin:clamp(16px,2vw,26px) 0 0;font-size:clamp(1.4rem,2.6vw,2rem);line-height:1.2}
+.perdue .actions{justify-content:center;margin-top:24px}
+@keyframes neige{0%{transform:translate(0,0)}20%{transform:translate(-31px,17px)}40%{transform:translate(23px,-29px)}60%{transform:translate(-13px,-41px)}80%{transform:translate(41px,11px)}}
+@keyframes saut{0%,100%{transform:none}91%{transform:translate(9px,-3px)}93%{transform:translate(-7px,2px)}95%{transform:none}}
+@media (prefers-reduced-motion:reduce){.n404,.neige{animation:none}.cordon,.led,.accueil{transition:none}}

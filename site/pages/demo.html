@@ -1,0 +1,21 @@
+<div class="salon">
+<section class="tete"><h1>{{demo_t}}</h1><p class="chapeau">{{demo_p}}</p></section>
+<section class="essai" data-essai>
+  <div class="tele"><div class="tv">
+    <div class="veille" aria-live="polite">
+      <img class="fond" src="/static/img/accueil.webp" alt="" width="1600" height="900">
+      <img src="/static/logo.svg" alt="" width="84" height="84">
+      <p class="grand" data-titre>{{tv_eteinte}}</p><p data-detail></p>
+      <button type="button" class="btn" data-allumer>{{tv_allumer}}</button>
+      <button type="button" class="btn clair" data-quitter hidden>{{tv_quitter}}</button>
+    </div>
+  </div></div>
+  <div class="mobile"><img class="fond" src="/static/img/telecommande.webp" alt=""><p>{{tv_tel}}</p></div>
+  <div class="meuble" aria-hidden="true"></div>
+  <div class="barre-tv" hidden><span>{{tv_reste}} <b data-reste></b></span><button type="button" class="btn clair" data-plein>{{demo_plein}}</button><button type="button" class="btn clair" data-eteindre>{{tv_eteindre}}</button></div>
+</section>
+</div>
+<template data-textes data-eteinte="{{tv_eteinte}}" data-libres="{{tv_libres}}" data-occupee="{{tv_occupee}}" data-file="{{tv_file}}" data-attente="{{tv_attente}}" data-demarrage="{{tv_demarrage}}" data-fin="{{tv_fin}}" data-merci="{{tv_merci}}" data-panne="{{tv_panne}}" data-plein="{{tv_plein}}" data-tour="{{tv_tour}}" data-telecommande="{{menu_tel}}"></template>
+<section class="bloc demo-note"><ul class="icones"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8q0-3 3-3h12q3 0 3 3v8q0 3-3 3H6q-3 0-3-3zM10 9l5 3-5 3z"/></svg><b>YouTube</b></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16v11H4zM7 9l10-5M8 14.5a2 2 0 1 0 .01 0M14 13h3M14 16h3"/></svg><b>{{demo_radio}}</b></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 11a3.5 3.5 0 0 0 1 7z"/></svg><b>{{demo_meteo}}</b></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8h10a4.5 4.5 0 0 1 4 7.5c-1 3-3.5 2.5-5 .5H8c-1.5 2-4 2.5-5-.5A4.5 4.5 0 0 1 7 8zM8 10.5v3M6.5 12h3M16 11v.01M17.5 13v.01"/></svg><b>{{demo_jeux}}</b></li></ul>
+<ul class="icones infos"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg><b>{{demo_vrai}}</b></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 20H20M5 14L14 5l6 6-9 9H8z"/></svg><b>{{demo_efface}}</b></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v8M7 6.5a7.5 7.5 0 1 0 10 0"/></svg><b>{{demo_pause}}</b></li></ul>
+<p class="prive"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4"/></svg><span>{{demo_prive}}</span></p><div class="actions"><a class="btn" href="/{{lang}}/download/">{{telecharger}}</a></div></section>

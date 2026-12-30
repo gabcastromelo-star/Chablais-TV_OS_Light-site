@@ -1,0 +1,89 @@
+<section class="hero">
+  <div class="hero-txt">
+    <h1>{{h1}}</h1>
+    <p>{{intro}}</p>
+    <div class="actions">
+      <a class="btn" href="/{{lang}}/download/">{{telecharger}}</a><a class="btn clair" href="/{{lang}}/demo/">{{demo_t}}</a>
+    </div>
+    <p class="film-l"><a class="film" href="#video"><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 9.5v11l9-5.5z" fill="currentColor"/></svg><span>{{video36}}</span></a></p>
+    <p class="infos"><span data-version></span><span>{{gratuit}}</span><span>{{teste}}</span></p>
+  </div>
+  <div class="ecran" aria-hidden="true">
+    <img src="/static/img/accueil.webp" alt="" width="1600" height="900">
+    <img src="/static/img/lecteur.webp" alt="" width="1600" height="900">
+    <img src="/static/img/radio.webp" alt="" width="1600" height="900">
+    <img src="/static/img/meteo.webp" alt="" width="1600" height="900">
+  </div>
+</section>
+
+<section class="bloc" id="apps">
+  <h2>{{apps_t}}</h2>
+  <p class="chapeau">{{apps_p}}</p>
+  <div class="apps">
+    <article><img src="/static/img/lecteur-film.webp" alt="" width="1600" height="900" loading="lazy"><h3>{{a1_t}}</h3><p>{{acc_v}}</p></article>
+    <article><img src="/static/img/radio.webp" alt="" width="1600" height="900" loading="lazy"><h3>{{a3_t}}</h3><p>{{a3}}</p></article>
+    <article><img src="/static/img/jeux.webp" alt="" width="1600" height="900" loading="lazy"><h3>{{a5_t}}</h3><p>{{a5}}</p></article>
+  </div>
+  <div class="abos">
+    <div><h3>{{abo_t}}</h3><p>{{abo}}</p></div>
+    <div><h3>{{aussi_t}}</h3><p>{{aussi}}</p></div>
+  </div>
+  <p class="suite"><a class="btn clair" href="/{{lang}}/apps/">{{voir_apps}}</a></p>
+</section>
+
+<section class="bloc" id="video">
+  <h2>{{video_t}}</h2>
+  <video controls playsinline preload="none" poster="/static/img/video.webp" width="1920" height="1080"><source src="/static/presentation-1080p.mp4" type="video/mp4"></video>
+  <p class="note">{{video_note}}</p>
+</section>
+
+<div class="bientot" id="langues">
+  <h2>{{bientot}}</h2>
+  <ul>{{bientot_autres}}</ul>
+</div>
+
+<section class="store" id="store">
+  <div><p class="etiq">{{store_b}}</p><h2 lang="en">Chablais Store</h2><p>{{store_p}}</p><p class="note">{{store_n}}</p></div>
+  <img src="/static/img/store.webp" alt="" width="1400" height="1000" loading="lazy">
+</section>
+
+<section class="tel" id="telecommande">
+  <div class="tel-in">
+    <div>
+      <h2>{{tel_t}}</h2>
+      <p class="chapeau">{{tel_p}}</p>
+      <p class="suite"><a class="btn clair" href="/{{lang}}/remote/">{{voir_tel}}</a></p>
+    </div>
+    <div class="scene"><img src="/static/img/scene-tel.webp" alt="" width="1090" height="920" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="essayer" id="demo">
+  <div>
+    <h2>{{ess_t}}</h2>
+    <p class="chapeau">{{ess_p}}</p>
+    <p class="note">{{ess_note}}</p>
+  </div>
+  <a class="tv" href="/{{lang}}/demo/" aria-label="{{demo_t}}"><img src="/static/img/accueil.webp" alt="" width="1600" height="900" loading="lazy"><span><b>{{demo_t}}</b></span></a>
+</section>
+
+<section class="bloc" id="ordinateur">
+  <h2>{{ordi_t}}</h2>
+  <p class="chapeau">{{r3}}</p>
+  <div class="ordi">
+    {{photo}}
+    <div>
+      <h3>{{ordi_oui}}</h3>
+      <ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>{{ordi_o1}}</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>{{ordi_o2}}</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>{{ordi_o3}}</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>{{ordi_o4}}</li></ul>
+      <h3>{{ordi_non}}</h3>
+      <ul class="non"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>{{ordi_n1}}</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>{{ordi_n2}}</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>{{ordi_n3}}</li></ul>
+      <div class="savoir"><h3>{{ordi_sav}}</h3><p>{{ordi_txt}}</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="fin">
+  <h2>{{i3_t}}</h2>
+  <p>{{i3}}</p>
+  <div class="actions"><a class="btn" href="/{{lang}}/download/">{{telecharger}}</a><a class="btn clair" href="/{{lang}}/guide/">{{voir_inst}}</a></div>
+</section>

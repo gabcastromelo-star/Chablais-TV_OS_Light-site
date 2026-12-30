@@ -1,0 +1,200 @@
+{
+ "Guide : image du nouveau lecteur YouTube": {
+  "en": "Guide: picture of the new YouTube player",
+  "de": "Anleitung: Bild des neuen YouTube-Players",
+  "it": "Guida: immagine del nuovo lettore YouTube",
+  "es": "Guía: imagen del nuevo reproductor de YouTube",
+  "pt": "Guia: imagem do novo leitor do YouTube",
+  "nl": "Handleiding: afbeelding van de nieuwe YouTube-speler",
+  "zh": "指南：新版 YouTube 播放器图片"
+ },
+ "YouTube : interface du lecteur officiel, sans rien par-dessus": {
+  "en": "YouTube: official player interface, with nothing on top",
+  "de": "YouTube: Oberfläche des offiziellen Players, ohne etwas darüber",
+  "it": "YouTube: interfaccia del lettore ufficiale, senza nulla sopra",
+  "es": "YouTube: interfaz del reproductor oficial, sin nada encima",
+  "pt": "YouTube: interface do leitor oficial, sem nada por cima",
+  "nl": "YouTube: interface van de officiële speler, met niets eroverheen",
+  "zh": "YouTube：使用官方播放器界面，上方无任何遮挡"
+ },
+ "YouTube : finitions du lecteur": {
+  "en": "YouTube: player refinements",
+  "de": "YouTube: Feinschliff am Player",
+  "it": "YouTube: rifiniture del lettore",
+  "es": "YouTube: retoques del reproductor",
+  "pt": "YouTube: acabamentos do leitor",
+  "nl": "YouTube: speler verfijnd",
+  "zh": "YouTube：播放器细节完善"
+ },
+ "YouTube : nos commandes s'effacent quand YouTube montre son titre et son logo": {
+  "en": "YouTube: our controls hide when YouTube shows its title and logo",
+  "de": "YouTube: unsere Bedienelemente verschwinden, wenn YouTube Titel und Logo zeigt",
+  "it": "YouTube: i nostri comandi si nascondono quando YouTube mostra titolo e logo",
+  "es": "YouTube: nuestros controles se ocultan cuando YouTube muestra su título y su logotipo",
+  "pt": "YouTube: os nossos controlos ocultam-se quando o YouTube mostra o título e o logótipo",
+  "nl": "YouTube: onze knoppen verdwijnen als YouTube titel en logo toont",
+  "zh": "YouTube：显示其标题和标志时，我们的控件自动隐藏"
+ },
+ "YouTube : lecteur officiel intégré, avec le même habillage": {
+  "en": "YouTube: official player built in, with the same look",
+  "de": "YouTube: offizieller Player eingebaut, im gleichen Design",
+  "it": "YouTube: lettore ufficiale integrato, con lo stesso aspetto",
+  "es": "YouTube: reproductor oficial integrado, con el mismo aspecto",
+  "pt": "YouTube: leitor oficial integrado, com o mesmo aspeto",
+  "nl": "YouTube: officiële speler ingebouwd, met hetzelfde uiterlijk",
+  "zh": "YouTube：内置官方播放器，外观保持一致"
+ },
+ "TV : plus aucune liste de chaînes fournie par défaut ; sources des composants détaillées": {
+  "en": "TV: no channel list provided by default any more; component sources detailed",
+  "de": "TV: keine Senderliste mehr voreingestellt; Quellen der Komponenten aufgeführt",
+  "it": "TV: nessuna lista di canali predefinita; fonti dei componenti dettagliate",
+  "es": "TV: ya no se incluye ninguna lista de canales; fuentes de los componentes detalladas",
+  "pt": "TV: já não é fornecida nenhuma lista de canais; fontes dos componentes detalhadas",
+  "nl": "TV: geen standaard zenderlijst meer; bronnen van de onderdelen beschreven",
+  "zh": "TV：不再默认提供频道列表；详细列出组件来源"
+ },
+ "Documentation : chemin du réglage Économie corrigé, guide PDF allégé": {
+  "en": "Documentation: path to the Économie setting corrected, shorter PDF guide",
+  "de": "Dokumentation: Pfad zur Einstellung Économie korrigiert, PDF-Anleitung gekürzt",
+  "it": "Documentazione: percorso dell'impostazione Économie corretto, guida PDF alleggerita",
+  "es": "Documentación: ruta del ajuste Économie corregida, guía PDF más breve",
+  "pt": "Documentação: caminho da definição Économie corrigido, guia PDF mais curto",
+  "nl": "Documentatie: pad naar de instelling Économie verbeterd, kortere pdf-handleiding",
+  "zh": "文档：更正 Économie 设置的路径，精简 PDF 指南"
+ },
+ "Documentation : les liens du guide mènent au PDF": {
+  "en": "Documentation: the guide links now lead to the PDF",
+  "de": "Dokumentation: Die Links zur Anleitung führen zum PDF",
+  "it": "Documentazione: i link della guida portano al PDF",
+  "es": "Documentación: los enlaces de la guía llevan al PDF",
+  "pt": "Documentação: as ligações do guia levam ao PDF",
+  "nl": "Documentatie: de links naar de handleiding leiden naar de PDF",
+  "zh": "文档：指南链接指向 PDF"
+ },
+ "Guide d'utilisation à jour pour la 1.0.0, avec images et version PDF": {
+  "en": "User guide updated for 1.0.0, with pictures and a PDF version",
+  "de": "Bedienungsanleitung für 1.0.0 aktualisiert, mit Bildern und PDF-Version",
+  "it": "Guida all'uso aggiornata per la 1.0.0, con immagini e versione PDF",
+  "es": "Guía de uso actualizada para la 1.0.0, con imágenes y versión PDF",
+  "pt": "Guia de utilização atualizado para a 1.0.0, com imagens e versão PDF",
+  "nl": "Gebruikershandleiding bijgewerkt voor 1.0.0, met afbeeldingen en PDF-versie",
+  "zh": "使用指南已更新至 1.0.0，附图片和 PDF 版本"
+ },
+ "Présentation : retour au texte précédent": {
+  "en": "Overview: back to the previous text",
+  "de": "Projektvorstellung: zurück zum früheren Text",
+  "it": "Presentazione: ripristinato il testo precedente",
+  "es": "Presentación: vuelta al texto anterior",
+  "pt": "Apresentação: regresso ao texto anterior",
+  "nl": "Presentatie: terug naar de vorige tekst",
+  "zh": "项目介绍：恢复之前的文字"
+ },
+ "Présentation : pour PC et Mac, description des documents à jour": {
+  "en": "Overview: for PC and Mac, document descriptions updated",
+  "de": "Projektvorstellung: für PC und Mac, Beschreibung der Dokumente aktualisiert",
+  "it": "Presentazione: per PC e Mac, descrizione dei documenti aggiornata",
+  "es": "Presentación: para PC y Mac, descripción de los documentos actualizada",
+  "pt": "Apresentação: para PC e Mac, descrição dos documentos atualizada",
+  "nl": "Presentatie: voor pc en Mac, beschrijving van de documenten bijgewerkt",
+  "zh": "项目介绍：适用于 PC 和 Mac，文档说明已更新"
+ },
+ "Guide du développeur : organisation du code, construction de l'image et publication, à jour pour la 1.0.0": {
+  "en": "Developer guide: code layout, image build and publishing, updated for 1.0.0",
+  "de": "Entwicklerhandbuch: Aufbau des Codes, Erstellen des Images und Veröffentlichung, aktualisiert für 1.0.0",
+  "it": "Guida per sviluppatori: organizzazione del codice, creazione dell'immagine e pubblicazione, aggiornata per la 1.0.0",
+  "es": "Guía del desarrollador: organización del código, creación de la imagen y publicación, actualizada para la 1.0.0",
+  "pt": "Guia do programador: organização do código, criação da imagem e publicação, atualizado para a 1.0.0",
+  "nl": "Ontwikkelaarsgids: opbouw van de code, bouwen van de image en publicatie, bijgewerkt voor 1.0.0",
+  "zh": "开发者指南：代码结构、镜像构建与发布，已更新至 1.0.0"
+ },
+ "Documentation du design : identité visuelle, veille, mises à jour, recherche, à jour pour la 1.0.0": {
+  "en": "Design documentation: visual identity, standby, updates, search, updated for 1.0.0",
+  "de": "Design-Dokumentation: Erscheinungsbild, Standby, Updates, Suche, aktualisiert für 1.0.0",
+  "it": "Documentazione del design: identità visiva, standby, aggiornamenti, ricerca, aggiornata per la 1.0.0",
+  "es": "Documentación del diseño: identidad visual, reposo, actualizaciones, búsqueda, actualizada para la 1.0.0",
+  "pt": "Documentação do design: identidade visual, suspensão, atualizações, pesquisa, atualizada para a 1.0.0",
+  "nl": "Ontwerpdocumentatie: huisstijl, stand-by, updates, zoeken, bijgewerkt voor 1.0.0",
+  "zh": "设计文档：视觉识别、待机、更新、搜索，已更新至 1.0.0"
+ },
+ "Documentation de l'API : à jour pour la 1.0.0 (veille, réinitialisation, Shorts, onglets de chaîne, accès)": {
+  "en": "API documentation: updated for 1.0.0 (standby, reset, Shorts, channel tabs, access)",
+  "de": "API-Dokumentation: aktualisiert für 1.0.0 (Standby, Zurücksetzen, Shorts, Kanal-Tabs, Zugang)",
+  "it": "Documentazione dell'API: aggiornata per la 1.0.0 (standby, ripristino, Shorts, schede dei canali, accesso)",
+  "es": "Documentación de la API: actualizada para la 1.0.0 (reposo, restablecimiento, Shorts, pestañas de canal, acceso)",
+  "pt": "Documentação da API: atualizada para a 1.0.0 (suspensão, reposição, Shorts, separadores de canal, acesso)",
+  "nl": "API-documentatie: bijgewerkt voor 1.0.0 (stand-by, resetten, Shorts, kanaaltabbladen, toegang)",
+  "zh": "API 文档：已更新至 1.0.0（待机、重置、Shorts、频道标签页、访问权限）"
+ },
+ "Image : texte de licence de deno (MIT)": {
+  "en": "Image: deno licence text (MIT)",
+  "de": "Image: Lizenztext von deno (MIT)",
+  "it": "Immagine: testo della licenza di deno (MIT)",
+  "es": "Imagen: texto de la licencia de deno (MIT)",
+  "pt": "Imagem: texto da licença do deno (MIT)",
+  "nl": "Image: licentietekst van deno (MIT)",
+  "zh": "镜像：deno 许可证文本（MIT）"
+ },
+ "Présentation : matériel nécessaire, lien vers la dernière version, application 20 Minutes": {
+  "en": "Overview: required hardware, link to the latest release, 20 Minutes app",
+  "de": "Projektvorstellung: benötigte Hardware, Link zur neusten Version, App 20 Minutes",
+  "it": "Presentazione: hardware necessario, link all'ultima versione, app 20 Minutes",
+  "es": "Presentación: equipo necesario, enlace a la última versión, aplicación 20 Minutes",
+  "pt": "Apresentação: equipamento necessário, ligação para a versão mais recente, aplicação 20 Minutes",
+  "nl": "Presentatie: benodigde hardware, link naar de nieuwste versie, app 20 Minutes",
+  "zh": "项目介绍：所需硬件、最新版本链接、20 Minutes 应用"
+ },
+ "Présentation et guide : nouveautés de la 1.0.0, licences vérifiées dans l'image, photo des Shorts": {
+  "en": "Overview and guide: what's new in 1.0.0, licences checked in the image, Shorts picture",
+  "de": "Projektvorstellung und Anleitung: Neuerungen der 1.0.0, Lizenzen im Image geprüft, Bild der Shorts",
+  "it": "Presentazione e guida: novità della 1.0.0, licenze verificate nell'immagine, foto degli Shorts",
+  "es": "Presentación y guía: novedades de la 1.0.0, licencias comprobadas en la imagen, foto de los Shorts",
+  "pt": "Apresentação e guia: novidades da 1.0.0, licenças verificadas na imagem, foto dos Shorts",
+  "nl": "Presentatie en handleiding: nieuw in 1.0.0, licenties in de image gecontroleerd, foto van Shorts",
+  "zh": "项目介绍与指南：1.0.0 新功能、镜像内许可证已核对、Shorts 图片"
+ },
+ "Version 1.0.0": {
+  "en": "Version 1.0.0",
+  "de": "Version 1.0.0",
+  "it": "Versione 1.0.0",
+  "es": "Versión 1.0.0",
+  "pt": "Versão 1.0.0",
+  "nl": "Versie 1.0.0",
+  "zh": "1.0.0 版本"
+ },
+ "Documentation : captures d'écran de la 0.8.7-beta": {
+  "en": "Documentation: screenshots of 0.8.7-beta",
+  "de": "Dokumentation: Bildschirmfotos der 0.8.7-beta",
+  "it": "Documentazione: schermate della 0.8.7-beta",
+  "es": "Documentación: capturas de pantalla de la 0.8.7-beta",
+  "pt": "Documentação: capturas de ecrã da 0.8.7-beta",
+  "nl": "Documentatie: schermafbeeldingen van 0.8.7-beta",
+  "zh": "文档：0.8.7-beta 屏幕截图"
+ },
+ "Guide : langue du son et sous-titres dans le nouveau lecteur YouTube": {
+  "en": "Guide: audio language and subtitles in the new YouTube player",
+  "de": "Anleitung: Tonsprache und Untertitel im neuen YouTube-Player",
+  "it": "Guida: lingua dell'audio e sottotitoli nel nuovo lettore YouTube",
+  "es": "Guía: idioma del audio y subtítulos en el nuevo reproductor de YouTube",
+  "pt": "Guia: idioma do som e legendas no novo leitor do YouTube",
+  "nl": "Handleiding: audiotaal en ondertitels in de nieuwe YouTube-speler",
+  "zh": "指南：新版 YouTube 播放器中的音频语言和字幕"
+ },
+ "Présentation : photo du nouveau lecteur YouTube": {
+  "en": "Presentation: photo of the new YouTube player",
+  "de": "Vorstellung: Foto des neuen YouTube-Players",
+  "it": "Presentazione: foto del nuovo lettore YouTube",
+  "es": "Presentación: foto del nuevo reproductor de YouTube",
+  "pt": "Apresentação: foto do novo leitor do YouTube",
+  "nl": "Presentatie: foto van de nieuwe YouTube-speler",
+  "zh": "项目介绍：新版 YouTube 播放器照片"
+ },
+ "Présentation et guide : même photo d'accueil que sur le site": {
+  "en": "Presentation and guide: same home screen photo as on the website",
+  "de": "Vorstellung und Anleitung: gleiches Foto der Startseite wie auf der Website",
+  "it": "Presentazione e guida: stessa foto della schermata iniziale del sito",
+  "es": "Presentación y guía: la misma foto de inicio que en el sitio",
+  "pt": "Apresentação e guia: a mesma foto do ecrã inicial que no site",
+  "nl": "Presentatie en handleiding: dezelfde foto van het startscherm als op de site",
+  "zh": "项目介绍与指南：主屏幕照片与网站一致"
+ }
+}

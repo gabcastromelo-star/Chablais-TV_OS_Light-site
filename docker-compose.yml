@@ -1,0 +1,78 @@
+name: chablais-site
+
+x-commun: &commun
+  image: ${IMAGE:-chablais-site}
+  build: .
+  restart: unless-stopped
+  read_only: true
+  tmpfs: ["/tmp:mode=1777"]
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  environment:
+    DEPOT: ${DEPOT:-gabcastromelo-star/Chablais-TV_OS_Light}
+    ADRESSE: ${ADRESSE:-}
+    STYLE: ${STYLE:-cinema}
+    CONTACT: ${CONTACT:-}
+    RESPONSABLE: ${RESPONSABLE:-Gabriel Castro Melo}
+    EMAIL_DONNEES: ${EMAIL_DONNEES:-gabrielcastromelo@etik.com}
+    MINUTES: ${MINUTES:-15}
+    CONTACT_JOURS: ${CONTACT_JOURS:-180}
+
+services:
+  web:
+    <<: *commun
+    command: web
+    ports: ["${PORT:-8088}:8080"]
+    volumes: ["donnees:/data:ro", "reglages:/reglages:ro"]
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/sante"]
+      interval: 30s
+      timeout: 5s
+      start_period: 5s
+
+  copie:
+    <<: *commun
+    command: copie
+    volumes: ["donnees:/data", "reglages:/reglages"]
+
+  # reçoit les messages de la page Contact ; page privée des messages et de la gestion du site
+  contact:
+    <<: *commun
+    command: contact
+    environment:
+      CONTACT_JOURS: ${CONTACT_JOURS:-180}
+      DESTINATAIRE: ${DESTINATAIRE:-}
+      SMTP_SERVEUR: ${SMTP_SERVEUR:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_UTILISATEUR: ${SMTP_UTILISATEUR:-}
+      SMTP_MOTDEPASSE: ${SMTP_MOTDEPASSE:-}
+      TZ: "CET-1CEST,M3.5.0,M10.5.0/3"     # heure suisse
+      MESSAGES_MOTDEPASSE: ${MESSAGES_MOTDEPASSE:-}
+    # page privée pour lire les messages ; par défaut, seulement depuis l'ordinateur où tourne le site
+    ports: ["${MESSAGES_ADRESSE:-127.0.0.1}:${MESSAGES_PORT:-8089}:8071"]
+    volumes: ["messages:/messages", "donnees:/data:ro", "reglages:/reglages"]
+
+  # deux TV virtuelles pour la page Démo ; à part, car des visiteurs s'en servent
+  tv:
+    image: ${IMAGE:-chablais-site}-tv
+    build: tv
+    restart: unless-stopped
+    init: true
+    read_only: true
+    tmpfs: ["/tmp:mode=1777,size=600m"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: ${TV_MEMOIRE:-1500m}
+    cpus: ${TV_PROCESSEURS:-2}
+    pids_limit: 300
+    environment:
+      TV_PLACES: ${TV_PLACES:-2}
+      TV_MINUTES: ${TV_MINUTES:-10}
+      TV_INACTIF: ${TV_INACTIF:-2}
+      TV_FILE: ${TV_FILE:-20}
+    volumes: ["donnees:/data:ro", "reglages:/reglages:ro"]
+
+volumes:
+  donnees:
+  reglages:
+  messages:

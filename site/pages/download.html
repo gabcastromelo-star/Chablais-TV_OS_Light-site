@@ -1,0 +1,17 @@
+<section class="tete"><h1>{{dl_t}}</h1><p class="chapeau">{{dl_p}}</p>
+  <div class="iso" data-dl>
+    <a class="btn grand" data-iso href="/{{lang}}/news/">{{dl_b}}</a>
+    <p class="attente" hidden>{{dl_att}}</p>
+    <dl><div><dt>{{dl_v}}</dt><dd data-v>–</dd></div><div><dt>{{dl_poids}}</dt><dd data-poids>–</dd></div><div><dt>{{dl_date}}</dt><dd data-date>–</dd></div></dl>
+  </div>
+</section>
+<section class="bloc dl-images">
+  <img src="/static/img/dl-salon.webp" alt="" width="2000" height="1040">
+  <figure><img src="/static/img/dl-cle.webp" alt="" width="1200" height="900" loading="lazy"><figcaption><b>{{i1_t}}</b>{{i1}}</figcaption></figure>
+  <figure><img src="/static/img/dl-ecrans.webp" alt="" width="1200" height="900" loading="lazy"><figcaption><b>{{apps_t}}</b>{{apps_p}}</figcaption></figure>
+</section>
+<section class="bloc empreinte"><h2>{{dl_sha}}</h2><p>{{dl_sha_p}}</p><pre>certutil -hashfile <span data-nom>chablais-os.iso</span> SHA256</pre><pre data-sha>–</pre></section>
+<section class="bloc duo">
+  <div><h2>{{b_t}}</h2><dl class="fiche"><dt>{{b_proc}}</dt><dd>{{b_proc_v}}</dd><dt>{{b_ram}}</dt><dd>{{b_ram_v}}</dd><dt>{{b_disque}}</dt><dd>{{b_disque_v}}</dd><dt>{{b_net}}</dt><dd>{{b_net_v}}</dd></dl><p><a href="/{{lang}}/guide/">{{voir_inst}}</a></p></div>
+  <div><h2>{{dl_autres}}</h2><ul><li><a href="/code/source.zip">{{zip}}</a></li><li><a href="/code/raw/docs/GUIDE.pdf">{{guide}}</a></li><li><a href="/{{lang}}/news/#code">{{code_b}}</a></li></ul></div>
+</section>

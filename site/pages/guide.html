@@ -1,0 +1,22 @@
+<section class="tete"><h1>{{guide_t}}</h1><p class="chapeau">{{guide_p}}</p><div class="actions"><a class="btn" href="#install">{{menu_inst}}</a><a class="btn clair" href="#mode">{{mode_t}}</a></div></section>
+<section class="bloc guide">
+  <nav aria-label="{{guide_som}}"><p>{{guide_som}}</p><a class="grand" href="#install">{{menu_inst}}</a><a class="grand" href="#mode">{{mode_t}}</a>{{sommaire}}</nav>
+  <div>
+    <h2 class="partie" id="install">{{inst_t}}</h2><p class="chapeau">{{avant_p}}</p>
+    <div class="inst"><ol>
+      <li>{{g_etape1}}<h3>{{i1_t}}</h3><p>{{i1}}</p></li>
+      <li>{{g_etape2}}<h3>{{i2_t}}</h3><p>{{i2}}</p></li>
+      <li>{{g_etape3}}<h3>{{i3_t}}</h3><p>{{i3}}</p></li>
+    </ol></div>
+    <div class="besoins"><h3>{{b_t}}</h3>
+      <dl><div><dt>{{b_proc}}</dt><dd>{{b_proc_v}}</dd></div><div><dt>{{b_ram}}</dt><dd>{{b_ram_v}}</dd><dd>{{g_ram}}</dd></div><div><dt>{{b_disque}}</dt><dd>{{b_disque_v}}</dd><dd>{{g_disque}}</dd></div><div><dt>{{b_net}}</dt><dd>{{b_net_v}}</dd></div></dl>
+      {{g_legende}}
+    </div>
+    {{g_touches}}
+    <div class="md" data-install>{{installer}}</div>
+    <img class="vue" src="/static/img/scene-installe.webp" alt="" width="1776" height="770" loading="lazy">
+    <p>{{apres_p}}</p>
+    <h2 class="partie" id="mode">{{mode_t}}</h2>
+    <div class="md">{{manuel}}<p><a href="/{{lang}}/help/">{{aide_p}}</a></p><p><a href="/code/raw/docs/GUIDE.pdf">{{guide}}</a></p></div>
+  </div>
+</section>

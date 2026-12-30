@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="{{lang_html}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{titre_page}}</title>
+<meta name="description" content="{{desc_page}}">
+<meta name="theme-color" content="#f7f9f3">
+<link rel="icon" href="/static/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/site.css?v={{v}}"><link rel="stylesheet" href="/style.css"><script src="/static/theme.js?v={{v}}"></script>
+{{alternates}}
+<meta property="og:title" content="Chablais TV OS Light">
+<meta property="og:description" content="{{desc_page}}">
+<meta property="og:type" content="website">
+<script src="/static/menu.js?v={{v}}" defer></script><script src="/static/site.js?v={{v}}" defer></script>{{script}}
+</head>
+<body>
+<header class="barre">
+  <a class="marque" href="/{{lang}}/"><img src="/static/logo.svg" alt="" width="34" height="34"><span>Chablais TV <b>OS</b> Light</span></a>{{docs_marque}}
+  <nav id="menu">{{menu}}<div class="langues-menu">{{langues}}</div></nav>
+  <a class="github" href="{{depot}}" title="GitHub"><img src="/static/github.svg" alt="GitHub" width="26" height="26"></a>
+  <details class="langues"><summary aria-label="{{nom}}">{{sigle}}</summary><div>{{langues}}</div></details>
+  <button class="burger" type="button" aria-label="{{menu_b}}" aria-expanded="false" aria-controls="menu"><span></span></button>
+</header>
+
+<main>
+{{contenu}}
+</main>
+
+<footer>
+  <p class="liens"><a href="/{{lang}}/help/">{{menu_aide}}</a> · <a href="/{{lang}}/guide/">{{guide_t}}</a> · <a href="/{{lang}}/news/#code">{{code_b}}</a> · <a href="/{{lang}}/privacy/">{{conf_t}}</a> · <a href="/{{lang}}/contact/">{{c_t}}</a></p>
+  <p>{{legal}} {{contact_html}}</p>
+  <p>{{prive}}</p>
+  <p>{{marques}} Big Buck Bunny © Blender Foundation, CC BY 3.0.</p>
+  <p>{{v_site}} {{version_site}}</p>
+</footer>
+</body>
+</html>

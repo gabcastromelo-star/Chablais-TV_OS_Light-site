@@ -1,0 +1,42 @@
+/* Cinéma : l'écran de la TV occupe tout le haut de page ; foncé au départ, clair avec le bouton */
+:root{--vert:#46d48a;--vert-f:#8fe6b8;--nuit:#10231a;--orange:#ff9152;--encre:#f1f6f0;--gris:#adbfb4;--fond:#0a1510;--ligne:#25392e;--r:8px;
+ --bascule:1;--carte:#12231a;--appui:#1c3628;--bord:#5b7467;--texte:#d5e1d9;--bande:#143325;--survol:#fff}
+:root.clair{--vert:#1a8449;--vert-f:#136b3b;--nuit:#0f2a1c;--orange:#c24e0c;--encre:#18261e;--gris:#4a5c51;--fond:#f7f9f3;--ligne:#d3dfd6;
+ --carte:#fff;--appui:#e0f1e7;--bord:#8fa598;--texte:#33463b;--bande:#dcefe3;--survol:#2c4236}
+:root{color-scheme:dark}:root.clair{color-scheme:light}
+:root:not(.clair) .github img{filter:invert(1)}.github:hover,.theme:hover{background:var(--appui)}
+.langues summary,.burger,.langues div,.besoins,.empreinte pre,.md pre,.liste{background:var(--carte)}
+.langues div a:hover,.langues div a[aria-current],.md th,.md :not(pre)>code{background:var(--appui)}
+.btn,.btn:hover{background:var(--encre);color:var(--fond);border-color:var(--encre)}.btn:hover{background:var(--survol)}
+.btn.clair{background:transparent;color:var(--encre);border-color:var(--bord)}.btn.clair:hover{background:var(--appui);border-color:var(--encre)}
+.btn[aria-disabled]{background:var(--appui);border-color:var(--appui);color:var(--gris)}
+.hero{position:relative;display:flex;align-items:flex-end;min-height:min(calc(100vh - 72px),860px);padding-top:120px;padding-bottom:clamp(40px,6vw,80px);background:none;overflow:hidden}
+.hero-txt{position:relative;z-index:2;display:block;width:100%}
+.hero-txt>*+*{margin-top:22px}.hero h1{max-width:11ch}.hero-txt>p:first-of-type{max-width:42ch;color:var(--texte)}
+.hero .ecran{position:absolute;inset:0 0 0 auto;width:min(82%,160vh);height:100%;max-width:none;margin:0;aspect-ratio:auto;border:0;border-radius:0;background:none}
+.ecran img{border-radius:0;object-position:left top}
+.ecran::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--fond) 6%,color-mix(in srgb,var(--fond) 78%,transparent) 34%,color-mix(in srgb,var(--fond) 12%,transparent) 72%),linear-gradient(0deg,var(--fond) 2%,transparent 42%)}
+.tete,.fin{background:none}.tete{border-bottom:1px solid var(--ligne)}.tete+.bloc{padding-top:clamp(36px,5vw,64px)}
+.tel{background:#10231a}
+.fin{background:var(--bande)}.fin p{color:var(--texte)}
+.rangs{grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 28px}
+.rangs article{display:block}.rangs article>div{padding-top:18px}
+.rangs article:only-child{grid-column:1/-1;display:grid}
+.faq details,.vers article{border-color:var(--ligne)}
+.inst li{border-top-color:var(--ligne)}
+/* le code garde un fond clair : ses couleurs sont faites pour */
+.cadre .src{background:#f7f9f3;color:#18261e}.cadre{background:var(--carte)}.cadre:has(.src){background:#f7f9f3}
+.apercu img{background:var(--carte)}
+@media(max-width:1020px){.rangs{grid-template-columns:minmax(0,1fr)}.rangs article:only-child{display:block}}
+@media(max-width:760px){.hero{display:block;min-height:0;padding-top:52vw}.hero .ecran{inset:0 0 auto;width:100%;height:auto;aspect-ratio:16/9}.ecran::after{background:linear-gradient(0deg,var(--fond) 2%,color-mix(in srgb,var(--fond) 10%,transparent) 60%)}}
+/* fond les bords de la grande image, sinon un trait d'un pixel reste visible */
+.hero .ecran{mask:linear-gradient(90deg,transparent 1%,#000 8%) intersect,linear-gradient(0deg,transparent 1%,#000 6%)}
+@media(max-width:760px){.hero .ecran{mask:linear-gradient(0deg,transparent 1%,#000 6%)}}
+.clair .tel{--encre:#f1f6f0;--fond:#0a1510;--gris:#adbfb4;--appui:#1c3628;--bord:#5b7467;--survol:#fff}
+/* la grande image passe sous l'en-tête */
+main:has(>.hero){margin-top:calc(-1*var(--h))}.hero{min-height:min(100vh,940px);padding-top:calc(var(--h) + 60px)}
+@media(max-width:760px){.hero{min-height:0;padding-top:calc(var(--h) + 54vw)}.hero .ecran{top:var(--h)}}
+/* l'image claire de l'accueil passe derrière l'en-tête : fond un peu plus dense et menu plus clair */
+:root:not(.clair) .barre{background:color-mix(in srgb,var(--fond) 80%,transparent)}
+:root:not(.clair) .barre nav a:not([aria-current]){color:#cfdcd3}
+:root:not(.clair) .res button:not([aria-current]){color:#cfdcd3}

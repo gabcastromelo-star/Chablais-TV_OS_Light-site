@@ -1,0 +1,22 @@
+<section class="tete"><h1>{{vers_t}}</h1><p class="chapeau">{{vers_p}}</p><div class="actions"><a class="btn clair" href="#activite">{{act_t}}</a><a class="btn clair" href="#code">{{code_b}}</a></div></section>
+<section class="bloc vers" id="versions" data-actuelle="{{actuelle}}" data-beta="{{beta}}" data-telecharger="{{telecharger}}">
+  <p class="attente">{{vide}}</p>
+</section>
+<section class="bloc duo vers-duo">
+  <div><img src="/static/img/vers-suite.webp" alt="" width="1200" height="700" loading="lazy"><h2>{{suite_t}}</h2><p>{{suite_p}}</p></div>
+  <div><img src="/static/img/vers-numeros.webp" alt="" width="1200" height="700" loading="lazy"><h2>{{num_t}}</h2><ul><li>{{num1}}</li><li>{{num2}}</li><li>{{num3}}</li><li>{{num4}}</li></ul></div>
+</section>
+<section class="bloc" id="activite">
+  <h2>{{act_t}}</h2>
+  <p class="chapeau">{{act_p}}</p>
+  <div class="activite" data-par="{{par}}" data-docs="{{z_docs}}" data-tv="{{z_tv}}" data-remote="{{z_remote}}" data-server="{{z_server}}" data-image="{{z_image}}"><p class="attente">{{vide}}</p></div>
+  <p class="suite"><a class="btn clair" href="/code/historique.html?l={{lang}}">{{act_tout}}</a></p>
+  <p class="note" data-notes hidden>{{notes}}</p>
+</section>
+<section class="bloc" id="code" data-copie="{{code_copie}}">
+  <h2>{{code_t}}</h2>
+  <p class="chapeau">{{code_p}}</p>
+  <div class="actions"><a class="btn clair" href="/code/source.zip">{{zip}}</a><a class="btn clair" href="{{depot}}">GitHub</a></div>
+  <img class="vers-img" src="/static/img/vers-code.webp" alt="" width="2000" height="900" loading="lazy">
+  <div class="fichiers"><p class="attente">{{vide}}</p></div>
+</section>

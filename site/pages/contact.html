@@ -1,0 +1,14 @@
+<section class="tete"><h1>{{c_t}}</h1><p class="chapeau">{{c_p}}</p></section>
+<section class="bloc">
+  <form class="contact" method="post" action="/contact/envoyer">
+    <p class="avis" id="envoye" role="status" tabindex="-1">{{c_ok}}</p>
+    <p class="avis non" id="erreur" role="alert" tabindex="-1">{{c_ko}}</p>
+    <input type="hidden" name="l" value="{{lang}}">
+    <label class="piege" aria-hidden="true">Site web<input name="site_web" tabindex="-1" autocomplete="off"></label>
+    <label>{{c_nom}}<input name="nom" maxlength="100" autocomplete="name"></label>
+    <label>{{c_mail}}<input name="mail" type="email" maxlength="200" autocomplete="email" required></label>
+    <label>{{c_msg}}<textarea name="message" rows="7" maxlength="5000" required></textarea></label>
+    <p class="note">{{c_info}} <a href="/{{lang}}/privacy/">{{conf_t}}</a></p>
+    <button class="btn">{{c_env}}</button>
+  </form>
+</section>
