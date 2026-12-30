@@ -11,7 +11,7 @@ Il faut Docker, et environ 2 Go libres pour l'image ISO.
 docker compose up -d --build
 ```
 
-Le site répond sur `http://adresse-du-serveur:8088`. La page **Code** se remplit en quelques secondes ; l'image ISO
+Le site répond sur `http://localhost:8088`, seulement sur cet ordinateur. La page **Code** se remplit en quelques secondes ; l'image ISO
 arrive ensuite (environ 800 Mo). Le bouton de téléchargement s'active quand elle est prête.
 
 ## Réglages
@@ -21,6 +21,8 @@ Copiez `.env.exemple` sous le nom `.env`, modifiez-le, puis relancez la commande
 | Réglage | Effet | Par défaut |
 |---|---|---|
 | `PORT` | port du site sur le serveur | `8088` |
+| `SITE_ADRESSE` | `127.0.0.1` : cet ordinateur seulement ; `0.0.0.0` : aussi les appareils du réseau | `127.0.0.1` |
+| `SITE_MEMOIRE`, `COPIE_MEMOIRE`, `CONTACT_MEMOIRE` | mémoire que chaque partie peut prendre | `256m`, `512m`, `128m` |
 | `ADRESSE` | adresse publique, pour les moteurs de recherche | vide |
 | `CONTACT` | e-mail affiché en bas de page, visible par tous | aucun |
 | `RESPONSABLE` | nom affiché dans la politique de confidentialité | Gabriel Castro Melo |
@@ -33,7 +35,34 @@ Copiez `.env.exemple` sous le nom `.env`, modifiez-le, puis relancez la commande
 | `TV_MEMOIRE`, `TV_PROCESSEURS` | mémoire et processeurs que la démo peut prendre | `1500m`, `2` |
 | `MINUTES` | temps entre deux vérifications de GitHub | `15` |
 
-Pour un vrai nom de domaine avec HTTPS, placez le site derrière un proxy (Caddy, Nginx Proxy Manager, Traefik…).
+## Mettre le site en ligne
+
+Le site n'impose aucun proxy. Il faut seulement que celui-ci apporte le HTTPS, garde le nom de domaine (`Host`), envoie
+`X-Forwarded-Proto: https` et laisse passer les WebSockets.
+
+- **Proxy ou tunnel installé sur le même ordinateur** : dirigez-le vers `http://localhost:8088`.
+- **Proxy dans Docker** (Traefik, Caddy, Nginx Proxy Manager, tunnel…) : dans `.env`, écrivez le nom de son réseau Docker
+  dans `RESEAU_PROXY` et votre nom de domaine dans `DOMAINE`, puis lancez :
+
+  ```sh
+  docker compose -f docker-compose.yml -f docker-compose.proxy.yml up -d --build
+  ```
+
+  Traefik trouve le site tout seul. Les autres le joignent sur `http://chablais-site:8080`.
+
+Avant d'ouvrir le site : choisissez un long mot de passe pour `MESSAGES_MOTDEPASSE`, et ne reliez jamais la page privée
+(port 8089) au proxy.
+
+## Mises à jour de sécurité
+
+Une fois par mois, refaites les images avec les dernières corrections :
+
+```sh
+docker compose build --pull --no-cache
+docker compose up -d
+```
+
+Avec un proxy dans Docker, ajoutez les deux mêmes `-f` à chaque commande.
 
 ## Version du site
 
@@ -78,7 +107,7 @@ Chaque visiteur reçoit sa propre TV : le vrai programme de Chablais TV OS Light
 dans le conteneur `tv`. Quand toutes les places sont prises, les suivants attendent dans une file. À la fin de l'essai,
 ou dès que la page est fermée, le programme est arrêté et sa mémoire effacée.
 
-- Une TV ne peut joindre qu'Internet, jamais le réseau du serveur. Mises à jour, installation, réseau et envoi de
+- Une TV ne peut joindre qu'Internet, par le conteneur `sortie`, jamais le réseau du serveur ni les messages. Mises à jour, installation, réseau et envoi de
   fichiers sont bloqués.
 - Les vidéos YouTube vont directement de YouTube au visiteur, dans son lecteur officiel. La recherche passe par le serveur :
   YouTube peut la refuser à certains serveurs.

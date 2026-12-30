@@ -1,0 +1,19 @@
+# Facultatif : relie le site au réseau Docker d'un proxy (Traefik, Caddy, Nginx Proxy Manager, tunnel…).
+# Le proxy joint alors le site sur http://chablais-site:8080. Les étiquettes ne servent qu'à Traefik.
+#   docker compose -f docker-compose.yml -f docker-compose.proxy.yml up -d --build
+services:
+  web:
+    networks:
+      proxy: {aliases: [chablais-site]}
+    labels:
+      traefik.enable: "true"
+      traefik.docker.network: ${RESEAU_PROXY:-proxy}
+      traefik.http.routers.chablais-site.rule: Host(`${DOMAINE:?écrivez DOMAINE dans .env}`)
+      traefik.http.routers.chablais-site.entrypoints: ${TRAEFIK_ENTREE:-websecure}
+      traefik.http.routers.chablais-site.tls: "true"
+      traefik.http.services.chablais-site.loadbalancer.server.port: "8080"
+
+networks:
+  proxy:
+    name: ${RESEAU_PROXY:-proxy}
+    external: true

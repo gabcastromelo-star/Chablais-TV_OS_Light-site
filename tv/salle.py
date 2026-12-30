@@ -99,7 +99,7 @@ async def allumer(app, v):
             sys.executable, str(ICI / "lancer.py"), str(v.port), start_new_session=True,
             stdout=subprocess.DEVNULL, stderr=None if os.environ.get("TV_JOURNAL") else subprocess.DEVNULL,
             env={"PATH": os.environ["PATH"], "HOME": str(memoire), "TMPDIR": str(memoire), "LANG": "C.UTF-8", "TV": str(v.dossier),
-                 "CHABLAIS_DATA": str(memoire), "PYTHONDONTWRITEBYTECODE": "1"})
+                 "CHABLAIS_DATA": str(memoire), "PYTHONDONTWRITEBYTECODE": "1", "SORTIE": os.environ.get("SORTIE", "")})
         for _ in range(150):
             if v.proc.returncode is not None:
                 raise RuntimeError("le programme s'est arrêté")

@@ -8,6 +8,7 @@ x-commun: &commun
   tmpfs: ["/tmp:mode=1777"]
   cap_drop: [ALL]
   security_opt: ["no-new-privileges:true"]
+  pids_limit: 100
   environment:
     DEPOT: ${DEPOT:-gabcastromelo-star/Chablais-TV_OS_Light}
     ADRESSE: ${ADRESSE:-}
@@ -22,7 +23,11 @@ services:
   web:
     <<: *commun
     command: web
-    ports: ["${PORT:-8088}:8080"]
+    # par défaut, le site ne répond que sur cet ordinateur : c'est au proxy (HTTPS) de le montrer sur Internet
+    ports: ["${SITE_ADRESSE:-127.0.0.1}:${PORT:-8088}:8080"]
+    networks: [demo, messages]
+    mem_limit: ${SITE_MEMOIRE:-256m}
+    cpus: 1
     volumes: ["donnees:/data:ro", "reglages:/reglages:ro"]
     healthcheck:
       test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/sante"]
@@ -33,13 +38,21 @@ services:
   copie:
     <<: *commun
     command: copie
+    networks: [copie]
+    mem_limit: ${COPIE_MEMOIRE:-512m}
+    cpus: 1
     volumes: ["donnees:/data", "reglages:/reglages"]
 
   # reçoit les messages de la page Contact ; page privée des messages et de la gestion du site
   contact:
     <<: *commun
     command: contact
+    networks:
+      messages: {aliases: [chablais-contact]}
+    mem_limit: ${CONTACT_MEMOIRE:-128m}
+    cpus: 0.5
     environment:
+      TV: http://web:8080                  # l'état de la démo passe par le site : aucun lien direct avec les TV
       CONTACT_JOURS: ${CONTACT_JOURS:-180}
       DESTINATAIRE: ${DESTINATAIRE:-}
       SMTP_SERVEUR: ${SMTP_SERVEUR:-}
@@ -56,6 +69,9 @@ services:
   tv:
     image: ${IMAGE:-chablais-site}-tv
     build: tv
+    # réseau fermé : la TV ne voit que le site et le filtre « sortie », pas Internet ni le serveur
+    networks:
+      demo: {aliases: [chablais-tv]}
     restart: unless-stopped
     init: true
     read_only: true
@@ -66,11 +82,33 @@ services:
     cpus: ${TV_PROCESSEURS:-2}
     pids_limit: 300
     environment:
+      SORTIE: sortie:3128
       TV_PLACES: ${TV_PLACES:-2}
       TV_MINUTES: ${TV_MINUTES:-10}
       TV_INACTIF: ${TV_INACTIF:-2}
       TV_FILE: ${TV_FILE:-20}
     volumes: ["donnees:/data:ro", "reglages:/reglages:ro"]
+
+  # laisse les TV joindre Internet, et rien d'autre
+  sortie:
+    image: ${IMAGE:-chablais-site}-tv
+    build: tv
+    command: ["python", "-u", "/app/sortie.py"]
+    restart: unless-stopped
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    networks: [demo, internet]
+    mem_limit: 128m
+    cpus: 0.5
+    pids_limit: 50
+
+networks:
+  demo: {internal: true}
+  internet:
+  messages:
+  copie:
 
 volumes:
   donnees:
