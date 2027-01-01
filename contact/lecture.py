@@ -18,7 +18,8 @@ e = html.escape
 
 
 def page(corps, titre="Messages", tete=""):
-    return f'''<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>{titre} – Chablais TV OS Light</title><link rel="icon" href="/logo.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css">{tete}</head><body>{corps}<p class="version">Chablais TV OS Light · version du site : {e(VERSION)}</p></body></html>'''
+    # email_off : sinon Cloudflare remplace les adresses des messages par « [email protected] »
+    return f'''<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>{titre} – Chablais TV OS Light</title><link rel="icon" href="/logo.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css">{tete}</head><body><!--email_off-->{corps}<!--/email_off--><p class="version">Chablais TV OS Light · version du site : {e(VERSION)}</p></body></html>'''
 
 
 def connexion(faux=False):
