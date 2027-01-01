@@ -11,11 +11,17 @@ Ihre IP-Adresse wird verwendet, um Ihnen die Seiten und Dateien zu senden. Die W
 - **Helles oder dunkles Design**: Ihre Wahl bleibt in Ihrem Browser gespeichert. Sie können sie mit den Websitedaten löschen.
 - **Cookie «tv»**: Es verbindet Sie nur während eines Tests mit Ihrem Fernseher. Es verschwindet am Ende des Tests oder beim Schliessen des Browsers.
 
+## Cloudflare
+
+Diese Website läuft über Cloudflare, Inc., ein US-Unternehmen, das sie vor Bots und Angriffen schützt und schneller macht. Alles, was zwischen Ihnen und der Website übertragen wird, läuft über dessen Server, auch die Nachrichten aus dem Formular. Cloudflare sieht daher Ihre IP-Adresse und technische Angaben wie Ihren Browser und die aufgerufenen Seiten und kann sie in anderen Ländern verarbeiten, auch in den USA.
+
+Um zu prüfen, dass Sie kein Bot sind, kann Cloudflare eine Prüfseite anzeigen und Sicherheits-Cookies setzen, zum Beispiel «cf_clearance». Sie dienen nicht der Werbung. Dieser Schutz ist unser berechtigtes Interesse im Sinne der DSGVO. Mehr dazu: [Datenschutzerklärung von Cloudflare](https://www.cloudflare.com/privacypolicy/).
+
 ## Der Demo-Fernseher
 
 Ihre Suchanfragen und Einstellungen laufen über unseren Server, der die betreffenden Dienste für Sie abfragt. Sie bleiben in einem temporären Speicher, der am Ende des Tests gelöscht wird.
 
-Bilder, Videos und Radiosender können direkt von ihren Diensten kommen, zum Beispiel von YouTube. Diese Dienste sehen dann Ihre IP-Adresse, als würden Sie deren Website besuchen, und wenden ihre eigenen Regeln an, teilweise in einem anderen Land. Wenn Sie das nicht möchten, öffnen Sie die Demo nicht: Der Rest der Website kontaktiert keinen anderen Dienst. YouTube kann ausserdem eigene Cookies setzen, wenn Sie dort ein Video abspielen. YouTube wird erst kontaktiert, wenn Sie auf dem Fernseher zugestimmt haben.
+Bilder, Videos und Radiosender können direkt von ihren Diensten kommen, zum Beispiel von YouTube. Diese Dienste sehen dann Ihre IP-Adresse, als würden Sie deren Website besuchen, und wenden ihre eigenen Regeln an, teilweise in einem anderen Land. Wenn Sie das nicht möchten, öffnen Sie die Demo nicht: Abgesehen von Cloudflare kontaktiert der Rest der Website keinen anderen Dienst. YouTube kann ausserdem eigene Cookies setzen, wenn Sie dort ein Video abspielen. YouTube wird erst kontaktiert, wenn Sie auf dem Fernseher zugestimmt haben.
 
 ## Das Kontaktformular
 
@@ -35,4 +41,4 @@ Das Schweizer Datenschutzgesetz (DSG) und, wenn Sie sich in der Europäischen Un
 
 Sie betrifft diese Website, nicht das auf Ihrem Computer installierte System Chablais TV OS Light. Sie wird angepasst, wenn sich die Website ändert.
 
-Letzte Aktualisierung: 30. Dezember 2026.
+Letzte Aktualisierung: 1. Januar 2027.

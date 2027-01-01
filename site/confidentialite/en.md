@@ -11,11 +11,17 @@ Your IP address is used to send you the pages and files. The site does not recor
 - **Light or dark theme**: your choice is kept in your browser. You can delete it along with the site's data.
 - **“tv” cookie**: it is only used to connect you to your TV during a trial. It disappears when the trial ends or when you close the browser.
 
+## Cloudflare
+
+This site runs through Cloudflare, Inc., a US company that protects it against bots and attacks and makes it load faster. Everything exchanged between you and the site passes through its servers, including messages from the form. Cloudflare therefore sees your IP address and technical information, such as your browser and the pages requested, and may process them in other countries, including the United States.
+
+To check that you are not a bot, Cloudflare may show a verification page and set security cookies, such as “cf_clearance”. They are not used for advertising. This protection is our legitimate interest under the GDPR. Learn more: [Cloudflare's privacy policy](https://www.cloudflare.com/privacypolicy/).
+
 ## The demo TV
 
 Your searches and settings go through our server, which queries the services concerned for you. They stay in temporary memory, erased when the trial ends.
 
-Pictures, videos and radio streams may come directly from their services, such as YouTube. Those services then see your IP address, as if you were visiting their site, and apply their own rules, sometimes from another country. If you do not want this, do not open the demo: the rest of the site contacts no other service. YouTube may also set its own cookies when you play a video there. YouTube is only contacted after you accept on the TV.
+Pictures, videos and radio streams may come directly from their services, such as YouTube. Those services then see your IP address, as if you were visiting their site, and apply their own rules, sometimes from another country. If you do not want this, do not open the demo: apart from Cloudflare, the rest of the site contacts no other service. YouTube may also set its own cookies when you play a video there. YouTube is only contacted after you accept on the TV.
 
 ## The contact form
 
@@ -35,4 +41,4 @@ The Swiss Federal Act on Data Protection (FADP) and, if you are in the European 
 
 It covers this site, not the Chablais TV OS Light system installed on your computer. It will be updated if the site changes.
 
-Last updated: 30 December 2026.
+Last updated: 1 January 2027.

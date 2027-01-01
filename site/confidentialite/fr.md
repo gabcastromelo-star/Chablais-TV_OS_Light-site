@@ -11,11 +11,17 @@ Votre adresse IP sert à vous envoyer les pages et les fichiers. Le site ne l'en
 - **Thème clair ou sombre** : votre choix est gardé dans votre navigateur. Vous pouvez l'effacer avec les données du site.
 - **Cookie « tv »** : il sert seulement à vous relier à votre TV pendant un essai. Il disparaît à la fin de l'essai ou à la fermeture du navigateur.
 
+## Cloudflare
+
+Ce site passe par Cloudflare, Inc., une société américaine qui le protège contre les robots et les attaques et qui en accélère l'affichage. Tout ce qui circule entre vous et le site passe par ses serveurs, y compris les messages du formulaire. Cloudflare voit donc votre adresse IP et des informations techniques, comme votre navigateur et les pages demandées, et peut les traiter dans d'autres pays, dont les États-Unis.
+
+Pour vérifier que vous n'êtes pas un robot, Cloudflare peut afficher une page de contrôle et déposer des cookies de sécurité, par exemple « cf_clearance ». Ils ne servent pas à la publicité. Cette protection est notre intérêt légitime au sens du RGPD. En savoir plus : [politique de confidentialité de Cloudflare](https://www.cloudflare.com/privacypolicy/).
+
 ## La TV de démonstration
 
 Vos recherches et vos réglages passent par notre serveur, qui interroge pour vous les services concernés. Ils restent dans une mémoire temporaire, effacée à la fin de l'essai.
 
-Des images, des vidéos et des radios peuvent venir directement de leurs services, par exemple YouTube. Ces services voient alors votre adresse IP, comme si vous alliez sur leur site, et appliquent leurs propres règles, parfois depuis un autre pays. Si vous ne le souhaitez pas, n'ouvrez pas la démo : le reste du site ne contacte aucun autre service. YouTube peut aussi déposer ses propres cookies si vous y lancez une vidéo. YouTube n'est contacté qu'après votre accord, donné sur la TV.
+Des images, des vidéos et des radios peuvent venir directement de leurs services, par exemple YouTube. Ces services voient alors votre adresse IP, comme si vous alliez sur leur site, et appliquent leurs propres règles, parfois depuis un autre pays. Si vous ne le souhaitez pas, n'ouvrez pas la démo : à part Cloudflare, le reste du site ne contacte aucun autre service. YouTube peut aussi déposer ses propres cookies si vous y lancez une vidéo. YouTube n'est contacté qu'après votre accord, donné sur la TV.
 
 ## Le formulaire de contact
 
@@ -35,4 +41,4 @@ La loi suisse sur la protection des données (LPD) et, si vous êtes dans l'Unio
 
 Elle concerne ce site, et non le système Chablais TV OS Light installé sur votre ordinateur. Elle sera mise à jour si le site change.
 
-Dernière mise à jour : 30 décembre 2026.
+Dernière mise à jour : 1er janvier 2027.

@@ -11,11 +11,17 @@ Je IP-adres wordt gebruikt om je de pagina's en bestanden te sturen. De site sla
 - **Licht of donker thema**: je keuze blijft in je browser bewaard. Je kunt die samen met de sitegegevens wissen.
 - **Cookie ‘tv’**: die verbindt je alleen tijdens een proefsessie met je tv. De cookie verdwijnt aan het einde van de sessie of als je de browser sluit.
 
+## Cloudflare
+
+Deze site loopt via Cloudflare, Inc., een Amerikaans bedrijf dat de site beschermt tegen bots en aanvallen en sneller laat laden. Alles wat tussen jou en de site wordt uitgewisseld, gaat via de servers van Cloudflare, ook de berichten van het formulier. Cloudflare ziet dus je IP-adres en technische gegevens, zoals je browser en de opgevraagde pagina's, en kan die in andere landen verwerken, waaronder de Verenigde Staten.
+
+Om te controleren dat je geen bot bent, kan Cloudflare een controlepagina tonen en beveiligingscookies plaatsen, bijvoorbeeld ‘cf_clearance’. Die worden niet voor reclame gebruikt. Deze bescherming is ons gerechtvaardigd belang volgens de AVG. Meer informatie: [privacybeleid van Cloudflare](https://www.cloudflare.com/privacypolicy/).
+
 ## De demo-tv
 
 Je zoekopdrachten en instellingen lopen via onze server, die de betreffende diensten voor je raadpleegt. Ze blijven in een tijdelijk geheugen, dat aan het einde van de sessie wordt gewist.
 
-Afbeeldingen, video's en radiozenders kunnen rechtstreeks van hun diensten komen, zoals YouTube. Die diensten zien dan je IP-adres, alsof je hun site bezoekt, en passen hun eigen regels toe, soms vanuit een ander land. Wil je dat niet, open de demo dan niet: de rest van de site maakt geen verbinding met andere diensten. YouTube kan ook eigen cookies plaatsen als je er een video afspeelt. YouTube wordt pas benaderd nadat je op de tv toestemming hebt gegeven.
+Afbeeldingen, video's en radiozenders kunnen rechtstreeks van hun diensten komen, zoals YouTube. Die diensten zien dan je IP-adres, alsof je hun site bezoekt, en passen hun eigen regels toe, soms vanuit een ander land. Wil je dat niet, open de demo dan niet: afgezien van Cloudflare maakt de rest van de site geen verbinding met andere diensten. YouTube kan ook eigen cookies plaatsen als je er een video afspeelt. YouTube wordt pas benaderd nadat je op de tv toestemming hebt gegeven.
 
 ## Het contactformulier
 
@@ -35,4 +41,4 @@ Volgens de Zwitserse wet op de gegevensbescherming (DSG) en, als je in de Europe
 
 Ze gaat over deze site, niet over het systeem Chablais TV OS Light op je computer. Ze wordt bijgewerkt als de site verandert.
 
-Laatst bijgewerkt: 30 december 2026.
+Laatst bijgewerkt: 1 januari 2027.

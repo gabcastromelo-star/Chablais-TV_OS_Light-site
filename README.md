@@ -115,8 +115,9 @@ ou dès que la page est fermée, le programme est arrêté et sa mémoire effac�
 ## Vie privée
 
 Pas de statistiques, et les adresses IP des visiteurs ne sont pas enregistrées. Un cookie retient la place pendant un
-essai de la TV ; la TV charge alors des images et des sons chez YouTube, les radios, etc. Attention : un proxy ou un service comme Cloudflare placé devant le site peut, lui, les enregistrer. Dans
-ce cas, corrigez la phrase `prive` dans `site/textes/`.
+essai de la TV ; la TV charge alors des images et des sons chez YouTube, les radios, etc. Attention : un proxy ou un service comme Cloudflare placé devant le site peut, lui, les enregistrer. La
+politique de confidentialité (`site/confidentialite/`) et la phrase `prive` (`site/textes/`) parlent de Cloudflare : corrigez-les
+si vous utilisez un autre service, ou aucun.
 
 ## Modifier
 

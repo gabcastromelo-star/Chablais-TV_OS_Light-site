@@ -64,7 +64,7 @@
  "guide": "PDF 指南（法语）",
  "legal": "个人非商业网站。",
  "contact": "联系：",
- "prive": "不做统计，也不记录访客的 IP 地址。仅在试用电视期间使用一个 Cookie。",
+ "prive": "不做统计，也不记录访客的 IP 地址。试用电视期间使用一个 Cookie，另有 Cloudflare 的安全 Cookie。",
  "marques": "所示商标和标志归各自所有者所有，与本项目无关联。",
  "voir_apps": "查看全部应用",
  "voir_tel": "了解遥控器",
