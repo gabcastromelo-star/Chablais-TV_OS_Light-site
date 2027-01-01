@@ -39,7 +39,16 @@ def fraiches(page):
     def adresse(m):
         f = ICI / m[1]
         return f'/{m[1]}?v={EMPREINTES.setdefault(m[1], hashlib.sha256(f.read_bytes()).hexdigest()[:8])}"' if f.is_file() else m[0]
-    return re.sub(r'/(static/[\w./-]+\.(?:webp|png|jpg|mp4|css|js))(?:\?v=[^"]*)?"', adresse, page)
+    def petite(m):
+        """Une image qui a sa version de 800 pixels (nom-800.webp) : les téléphones prennent celle-là."""
+        d, nom, l = m[1] or "", m[2], re.search(r' width="(\d+)"', m[0])
+        if not l or not (ICI / f"static/img/{nom}-800.webp").is_file():
+            return m[0]
+        a = lambda n: adresse(re.match(r"/(.*)", f"/static/img/{n}.webp"))[:-1]
+        # « 50vw » : un téléphone a deux ou trois pixels par point, l'image de 800 lui suffit
+        return m[0].replace(f" {d}src=", f' {d}srcset="{a(nom + "-800")} 800w, {a(nom)} {l[1]}w" {d}sizes="(max-width:760px) 50vw, 100vw" {d}src=', 1)
+    page = re.sub(r'/(static/[\w./-]+\.(?:webp|png|jpg|mp4|css|js))(?:\?v=[^"]*)?"', adresse, page)
+    return re.sub(r'<img\b[^>]*? (data-)?src="/static/img/([\w.-]+)\.webp[^"]*"[^>]*>', petite, page)
 
 
 def insecable(t):
@@ -116,6 +125,8 @@ def main(sortie):
             v["menu"] += f'<div class="res"><button type="button" aria-expanded="false"{ici(rubrique in RESSOURCES)}>{v["menu_res"]}</button><div>{"".join(map(lien_menu, RESSOURCES))}</div></div>' + lien_menu("contact/")
             v["langues"] = "".join(f'<a href="/{x}/{dossier}" lang="{code(x)}" title="{textes[x]["nom"]}"{ici(x == l)}>{sigle(x)}</a>' for x in ORDRE)
             v["alternates"] = "\n".join(f'<link rel="alternate" hreflang="{code(x)}" href="{adresse}/{x}/{dossier}">' for x in ORDRE) if adresse else ""
+            if adresse:          # l'image et l'adresse montrées quand on partage un lien doivent être complètes
+                v["alternates"] += f'\n<link rel="alternate" hreflang="x-default" href="{adresse}/en/{dossier}">\n<link rel="canonical" href="{adresse}/{l}/{dossier}">\n<meta property="og:url" content="{adresse}/{l}/{dossier}">\n<meta property="og:image" content="{adresse}/static/img/partage.jpg">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta name="twitter:card" content="summary_large_image">'
             v["titre_page"] = f"{v[titre]} – Chablais TV OS Light" if titre else v["titre"]
             v["desc_page"] = v[desc]
             v["script"] = '<script src="/static/versions.js?v=' + VERSION + '" defer></script>' if fichier == "news" else f'<script src="/static/{fichier}.js?v={VERSION}" defer></script>' if fichier in ("demo", "remote", "docs", "contact") else ""
@@ -136,9 +147,17 @@ def main(sortie):
         page = base.replace("{{contenu}}", lire("404.html"))
         (Path(sortie) / l / "404.html").write_text(fraiches(re.sub(r"\{\{(\w+)\}\}", lambda m: v[m[1]], page)), encoding="utf-8")
 
-    # style choisi (STYLE) : une feuille ajoutée par-dessus la feuille commune
-    style = ICI / "styles" / (os.environ.get("STYLE", "cinema") + ".css")
-    (Path(sortie) / "style.css").write_bytes(style.read_bytes() if style.is_file() else b"")
+    # moteurs de recherche : ce qu'ils peuvent lire, et la liste des pages (il faut l'adresse publique)
+    robots = "User-agent: *\n" + "".join(f"Disallow: {x}\n" for x in ("/code/d/", "/code/f/", "/code/raw/", "/fichiers/", "/api/", "/tv/", "/ecran", "/remote/"))
+    if adresse:
+        robots += f"\nSitemap: {adresse}/sitemap.xml\n"
+        autres = lambda d: "".join(f'<xhtml:link rel="alternate" hreflang="{code(x)}" href="{adresse}/{x}/{d}"/>' for x in ORDRE)
+        (Path(sortie) / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+            + "".join(f"<url><loc>{adresse}/{l}/{d}</loc>{autres(d)}</url>\n" for d in PAGES for l in ORDRE) + "</urlset>\n", encoding="utf-8")
+    (Path(sortie) / "robots.txt").write_text(robots, encoding="utf-8")
+
+    # le style du site : une feuille ajoutée par-dessus la feuille commune
+    (Path(sortie) / "style.css").write_bytes((ICI / "styles/normal.css").read_bytes())
 
 
 main(sys.argv[1])

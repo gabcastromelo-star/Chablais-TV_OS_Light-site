@@ -20,6 +20,11 @@ async function version() {
   });
 }
 version();
+// Accueil : les images suivantes du défilement arrivent une fois la page affichée (sans défilement, elles ne servent pas).
+if (!matchMedia('(prefers-reduced-motion:reduce)').matches) addEventListener('load', () => document.querySelectorAll('img[data-src]').forEach((i) => {
+  if (i.dataset.srcset) { i.sizes = i.dataset.sizes; i.srcset = i.dataset.srcset; }
+  i.src = i.dataset.src;
+}));
 // Page Installer en français : le document INSTALL.md tel qu'il est aujourd'hui sur GitHub.
 const notice = document.documentElement.lang === 'fr' && document.querySelector('[data-install]');
 if (notice) fetch('/code/install.html').then((r) => (r.ok ? r.text() : '')).then((t) => { if (t.startsWith('<div class="md">')) notice.outerHTML = t; }).catch(() => {});

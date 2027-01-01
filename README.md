@@ -23,11 +23,10 @@ Copiez `.env.exemple` sous le nom `.env`, modifiez-le, puis relancez la commande
 | `PORT` | port du site sur le serveur | `8088` |
 | `SITE_ADRESSE` | `127.0.0.1` : cet ordinateur seulement ; `0.0.0.0` : aussi les appareils du réseau | `127.0.0.1` |
 | `SITE_MEMOIRE`, `COPIE_MEMOIRE`, `CONTACT_MEMOIRE` | mémoire que chaque partie peut prendre | `256m`, `512m`, `128m` |
-| `ADRESSE` | adresse publique, pour les moteurs de recherche | vide |
+| `ADRESSE` | adresse publique (ex. `https://chablais-os.ch`) : plan du site pour les moteurs de recherche, image et titre quand on partage un lien | vide |
 | `CONTACT` | e-mail affiché en bas de page, visible par tous | aucun |
 | `RESPONSABLE` | nom affiché dans la politique de confidentialité | Gabriel Castro Melo |
 | `EMAIL_DONNEES` | e-mail affiché dans la politique de confidentialité, visible par tous | gabrielcastromelo@etik.com |
-| `STYLE` | apparence du site : `cinema` (foncé, avec bouton clair/foncé), `imac` ou `simple` | `cinema` |
 | `TV_PLACES` | TV virtuelles allumées en même temps sur la page Démo | `2` |
 | `TV_MINUTES` | durée d'un essai, en minutes | `10` |
 | `TV_INACTIF` | extinction après … minutes sans action ; une vidéo ou une radio en cours compte comme une action | `2` |
@@ -122,8 +121,8 @@ ce cas, corrigez la phrase `prive` dans `site/textes/`.
 ## Modifier
 
 - Textes : `site/textes/<langue>.json`, guide : `site/guide/<langue>.md`
-- Pages : `site/pages/`, cadre commun : `site/base.html`, style : `site/static/site.css`
-- Images et vidéo : `site/static/`
+- Pages : `site/pages/`, cadre commun : `site/base.html`, style : `site/static/site.css` puis `site/styles/normal.css`
+- Images et vidéo : `site/static/`. Une copie de 800 pixels de large nommée `<nom>-800.webp` est donnée aux téléphones
 
 Relancez ensuite `docker compose up -d --build`.
 

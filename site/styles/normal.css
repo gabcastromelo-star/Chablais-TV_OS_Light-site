@@ -1,6 +1,6 @@
-/* Cinéma : l'écran de la TV occupe tout le haut de page ; foncé au départ, clair avec le bouton */
+/* Normal : l'écran de la TV occupe tout le haut de page ; foncé au départ, clair avec le bouton */
 :root{--vert:#46d48a;--vert-f:#8fe6b8;--nuit:#10231a;--orange:#ff9152;--encre:#f1f6f0;--gris:#adbfb4;--fond:#0a1510;--ligne:#25392e;--r:8px;
- --bascule:1;--carte:#12231a;--appui:#1c3628;--bord:#5b7467;--texte:#d5e1d9;--bande:#143325;--survol:#fff}
+ --carte:#12231a;--appui:#1c3628;--bord:#5b7467;--texte:#d5e1d9;--bande:#143325;--survol:#fff}
 :root.clair{--vert:#1a8449;--vert-f:#136b3b;--nuit:#0f2a1c;--orange:#c24e0c;--encre:#18261e;--gris:#4a5c51;--fond:#f7f9f3;--ligne:#d3dfd6;
  --carte:#fff;--appui:#e0f1e7;--bord:#8fa598;--texte:#33463b;--bande:#dcefe3;--survol:#2c4236}
 :root{color-scheme:dark}:root.clair{color-scheme:light}

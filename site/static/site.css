@@ -224,6 +224,8 @@ body{padding-top:var(--h)}
 @media(min-width:1281px) and (max-width:1439px){.barre{gap:18px;padding-left:36px;padding-right:36px}.barre nav{gap:17px}.barre nav a{font-size:1rem}.marque{font-size:1.26rem;gap:11px}.marque img{width:48px;height:48px}}
 /* TV virtuelle */
 .tv,.mobile{position:relative}.tv iframe,.mobile iframe{position:absolute;inset:0}
+/* la télécommande est faite pour un écran de 375 points : montrée à 80 %, elle tient en entier dans le cadre */
+.mobile iframe{inset:0 auto auto 0;width:125%;height:125%;transform:scale(.8);transform-origin:0 0}
 .veille{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px;text-align:center;color:#c3d6ca;background:#0d1712}
 .veille[hidden],.barre-tv[hidden],.essai .btn[hidden]{display:none}
 .veille .grand{margin:8px 0 0;color:#f1f6f0;font-size:clamp(1.25rem,2.6vw,2.1rem);font-weight:700;letter-spacing:-.01em}.veille p{margin:0;max-width:44ch}
@@ -429,7 +431,7 @@ body{padding-top:var(--h)}
 .contact .note{margin:0;color:var(--gris)}.contact button{justify-self:start;cursor:pointer}.contact button:disabled{opacity:.6}
 .contact .avis{display:none;margin:0;padding:16px 20px;border-radius:12px;background:#136b3b;color:#fff;scroll-margin-top:130px}.contact .avis.non{background:#a8321c}.contact .avis:target{display:block}
 /* page Démo : la TV et le téléphone posés sur un meuble ; la pièce s'éclaire quand la TV s'allume */
-.salon{position:relative;overflow:hidden;padding-bottom:clamp(28px,4vw,56px);border-bottom:1px solid var(--ligne)}
+.salon{position:relative;overflow:clip;padding-bottom:clamp(28px,4vw,56px);border-bottom:1px solid var(--ligne)}
 .salon .tete{border:0;max-width:1560px;margin:0 auto;padding:clamp(28px,3.4vw,52px) clamp(14px,3vw,44px) 0;text-align:center}.salon .tete .chapeau{max-width:62ch;margin:14px auto 0}
 .salon .essai{position:relative;align-items:end;column-gap:clamp(24px,3.4vw,60px);row-gap:0;max-width:1440px;margin-top:clamp(28px,3vw,44px)}
 .salon .essai::before{content:"";position:absolute;z-index:-1;left:-6%;right:14%;top:-14%;bottom:4%;background:radial-gradient(closest-side,color-mix(in srgb,var(--vert) 34%,transparent),transparent);opacity:.45;transition:opacity 1.2s}
@@ -438,7 +440,7 @@ body{padding-top:var(--h)}
 .tele::before{content:"";position:absolute;left:50%;bottom:9px;width:15%;height:40px;transform:translateX(-50%);background:linear-gradient(90deg,#1b2822,#3a4a42 50%,#1b2822);clip-path:polygon(14% 0,86% 0,100% 100%,0 100%)}
 .tele::after{content:"";position:absolute;left:50%;bottom:0;width:34%;height:10px;transform:translateX(-50%);border-radius:6px 6px 0 0;background:linear-gradient(#43544b,#1b2822)}
 .salon .tv{border-color:#0b110e;box-shadow:0 0 0 1px #33443b,0 30px 60px -24px rgba(0,0,0,.65)}
-.salon .mobile{width:318px;max-width:100%;height:610px;border-color:#0b110e;box-shadow:0 0 0 1px #46584e,0 24px 44px -18px rgba(0,0,0,.6)}
+.salon .mobile{width:318px;max-width:100%;height:560px;border-color:#0b110e;box-shadow:0 0 0 1px #46584e,0 24px 44px -18px rgba(0,0,0,.6)}
 .meuble{grid-column:1/-1;height:26px;margin:0 clamp(-26px,-1.6vw,-10px);border-radius:5px;background:linear-gradient(#b87446,#8a5230 70%,#6d3f24);box-shadow:0 22px 34px -16px rgba(0,0,0,.55)}
 .veille .fond,.mobile .fond{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;filter:blur(5px) brightness(.34) saturate(.8);transform:scale(1.04)}
 .mobile .fond{filter:brightness(.36) saturate(.7);transform:none}.veille>:not(.fond){position:relative}.salon .veille>img:not(.fond){width:76px;height:76px}
@@ -453,4 +455,7 @@ body{padding-top:var(--h)}
 .icones.infos{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:16px}.infos li{flex-direction:row;justify-content:flex-start;padding:18px 20px;text-align:left}.infos svg{width:30px;height:30px;stroke:var(--orange)}.infos b{font-weight:500}
 .demo-note .prive{display:flex;align-items:center;gap:14px;max-width:none;margin-top:26px;font-size:.95rem}.prive svg{width:26px;height:26px}
 @media(max-width:900px){.icones.infos{grid-template-columns:1fr}.salon .essai{row-gap:22px}.tele{padding-bottom:0}.tele::before,.tele::after,.meuble{display:none}.salon .mobile{height:600px}.salon .barre-tv{margin-top:0}.salon .veille [data-allumer]{padding:11px 22px;font-size:1rem}.veille .fond{width:100%;height:100%}}
+@media(max-width:900px){.barre-tv{gap:10px}.barre-tv span{flex:1 0 100%;text-align:center}.barre-tv .btn{flex:1;justify-content:center;padding:11px 10px;text-align:center}}
+/* téléphone debout : la TV reste visible pendant qu'on descend vers la télécommande */
+@media(max-width:900px) and (orientation:portrait){.salon .tele:has(iframe){position:sticky;top:calc(var(--h) + 8px);z-index:2}.salon .mobile{height:clamp(430px,calc(100svh - var(--h) - 56.25vw - 20px),600px)}}
 @media(max-width:600px){.icones:not(.infos){grid-template-columns:1fr 1fr}.icones{gap:12px}}

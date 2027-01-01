@@ -12,7 +12,6 @@ x-commun: &commun
   environment:
     DEPOT: ${DEPOT:-gabcastromelo-star/Chablais-TV_OS_Light}
     ADRESSE: ${ADRESSE:-}
-    STYLE: ${STYLE:-cinema}
     CONTACT: ${CONTACT:-}
     RESPONSABLE: ${RESPONSABLE:-Gabriel Castro Melo}
     EMAIL_DONNEES: ${EMAIL_DONNEES:-gabrielcastromelo@etik.com}
