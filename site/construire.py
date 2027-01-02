@@ -27,11 +27,13 @@ PAGES = {
     "news/": ("news", "menu_vers", "vers_t", "vers_p"),
     "download/": ("download", "menu_dl", "dl_t", "dl_p"),
     "help/": ("help", None, "menu_aide", "aide_p"),
+    "contribution/": ("contribution", "k_t", "k_t", "k_p"),
     "contact/": ("contact", "c_t", "c_t", "c_p"),
     "privacy/": ("privacy", None, "conf_t", "conf_p"),
 }
 EMPREINTES = {}
 RESSOURCES = ("guide/", "docs/", "news/", "download/")     # rangées sous « Ressources » dans le menu
+CONTRIBUER = ("contribution/", "contact/")                 # et sous « Contribuer »
 
 
 def fraiches(page):
@@ -121,21 +123,22 @@ def main(sortie):
             if fichier == "docs":
                 page_docs(dossier, v)
             lien_menu = lambda d: f'<a href="/{l}/{d}"{ici(d == rubrique)}>{v[PAGES[d][1]]}</a>'
-            v["menu"] = "".join(lien_menu(d) for d in PAGES if PAGES[d][1] and d not in (*RESSOURCES, "contact/"))
-            v["menu"] += f'<div class="res"><button type="button" aria-expanded="false"{ici(rubrique in RESSOURCES)}>{v["menu_res"]}</button><div>{"".join(map(lien_menu, RESSOURCES))}</div></div>' + lien_menu("contact/")
+            v["menu"] = "".join(lien_menu(d) for d in PAGES if PAGES[d][1] and d not in (*RESSOURCES, *CONTRIBUER))
+            for nom, groupe in (("menu_res", RESSOURCES), ("menu_part", CONTRIBUER)):
+                v["menu"] += f'<div class="res"><button type="button" aria-expanded="false"{ici(rubrique in groupe)}>{v[nom]}</button><div>{"".join(map(lien_menu, groupe))}</div></div>'
             v["langues"] = "".join(f'<a href="/{x}/{dossier}" lang="{code(x)}" title="{textes[x]["nom"]}"{ici(x == l)}>{sigle(x)}</a>' for x in ORDRE)
             v["alternates"] = "\n".join(f'<link rel="alternate" hreflang="{code(x)}" href="{adresse}/{x}/{dossier}">' for x in ORDRE) if adresse else ""
             if adresse:          # l'image et l'adresse montrées quand on partage un lien doivent être complètes
                 v["alternates"] += f'\n<link rel="alternate" hreflang="x-default" href="{adresse}/en/{dossier}">\n<link rel="canonical" href="{adresse}/{l}/{dossier}">\n<meta property="og:url" content="{adresse}/{l}/{dossier}">\n<meta property="og:image" content="{adresse}/static/img/partage.jpg">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta name="twitter:card" content="summary_large_image">'
             v["titre_page"] = f"{v[titre]} – Chablais TV OS Light" if titre else v["titre"]
             v["desc_page"] = v[desc]
-            v["script"] = '<script src="/static/versions.js?v=' + VERSION + '" defer></script>' if fichier == "news" else f'<script src="/static/{fichier}.js?v={VERSION}" defer></script>' if fichier in ("demo", "remote", "docs", "contact") else ""
+            v["script"] = '<script src="/static/versions.js?v=' + VERSION + '" defer></script>' if fichier == "news" else f'<script src="/static/{fichier}.js?v={VERSION}" defer></script>' if fichier in ("demo", "remote", "docs", "contact", "contribution") else ""
             page = base.replace("{{contenu}}", lire(f"pages/{fichier}.html"))
             d = Path(sortie) / l / dossier
             d.mkdir(parents=True, exist_ok=True)
             (d / "index.html").write_text(fraiches(re.sub(r"\{\{(\w+)\}\}", lambda m: v[m[1]], page)), encoding="utf-8")
             # montrée à la place quand la page est fermée depuis la gestion du site
-            if fichier in ("demo", "contact"):
+            if fichier in ("demo", "contact", "contribution"):
                 v["script"] = ""
                 page = base.replace("{{contenu}}", f'<section class="tete"><h1>{{{{{titre}}}}}</h1><p class="chapeau">{{{{{fichier}_ferme}}}}</p></section>')
                 (d / "ferme.html").write_text(fraiches(re.sub(r"\{\{(\w+)\}\}", lambda m: v[m[1]], page)), encoding="utf-8")

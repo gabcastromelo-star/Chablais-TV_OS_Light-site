@@ -2,20 +2,21 @@
 const burger = document.querySelector('.burger');
 const langues = document.querySelector('.langues');
 const ouvrir = (oui) => { burger.setAttribute('aria-expanded', oui); document.querySelector('.barre').classList.toggle('ouvert', oui); };
-// « Ressources » : un clic ouvre la petite liste (toujours ouverte dans le menu burger)
-const res = document.querySelector('.res button');
-const deplier = (oui) => { if (res) res.setAttribute('aria-expanded', oui); };
-if (res) res.addEventListener('click', () => deplier(res.getAttribute('aria-expanded') !== 'true'));
+// « Ressources » et « Contribuer » : un clic ouvre la petite liste (toujours ouverte dans le menu burger)
+const listes = [...document.querySelectorAll('.res button')];
+const deplier = (b, oui) => b.setAttribute('aria-expanded', oui);
+const ouverte = (b) => b.getAttribute('aria-expanded') === 'true';
+for (const b of listes) b.addEventListener('click', () => { const oui = !ouverte(b); listes.forEach((x) => deplier(x, x === b && oui)); });
 burger.addEventListener('click', () => ouvrir(burger.getAttribute('aria-expanded') !== 'true'));
 document.addEventListener('click', (e) => {
   if (!burger.contains(e.target)) ouvrir(false);
-  if (res && !res.contains(e.target)) deplier(false);
+  for (const b of listes) if (!b.contains(e.target)) deplier(b, false);
   if (langues && !langues.contains(e.target)) langues.open = false;
 });
 document.addEventListener('keydown', (e) => {
   if (e.key !== 'Escape') return;
   if (burger.getAttribute('aria-expanded') === 'true') { ouvrir(false); burger.focus(); }
-  if (res && res.getAttribute('aria-expanded') === 'true') { deplier(false); res.focus(); }
+  for (const b of listes) if (ouverte(b)) { deplier(b, false); b.focus(); }
   if (langues) langues.open = false;
 });
 // numéro de la dernière version publiée sur GitHub, sous le nom du site

@@ -13,7 +13,7 @@ Il tuo indirizzo IP serve a inviarti le pagine e i file. Il sito non lo registra
 
 ## Cloudflare
 
-Questo sito passa da Cloudflare, Inc., una società statunitense che lo protegge da bot e attacchi e ne accelera il caricamento. Tutto ciò che circola tra te e il sito passa dai suoi server, compresi i messaggi del modulo. Cloudflare vede quindi il tuo indirizzo IP e informazioni tecniche, come il browser e le pagine richieste, e può trattarli in altri paesi, compresi gli Stati Uniti.
+Questo sito passa da Cloudflare, Inc., una società statunitense che lo protegge da bot e attacchi e ne accelera il caricamento. Tutto ciò che circola tra te e il sito passa dai suoi server, compresi i messaggi del modulo e le proposte di traduzione. Cloudflare vede quindi il tuo indirizzo IP e informazioni tecniche, come il browser e le pagine richieste, e può trattarli in altri paesi, compresi gli Stati Uniti.
 
 Per verificare che tu non sia un bot, Cloudflare può mostrare una pagina di controllo e salvare cookie di sicurezza, per esempio «cf_clearance». Non servono alla pubblicità. Questa protezione è un nostro legittimo interesse ai sensi del GDPR. Per saperne di più: [informativa sulla privacy di Cloudflare](https://www.cloudflare.com/privacypolicy/).
 
@@ -29,13 +29,19 @@ Il modulo trasmette la tua e-mail, il messaggio, la lingua della pagina, la data
 
 Il messaggio è conservato sul nostro server o inviato alla nostra casella di posta, il cui fornitore può trattarlo per noi, a volte in un altro paese. È cancellato al più tardi JOURS giorni dopo la ricezione. Puoi chiedere che sia cancellato prima. Non inserire informazioni sensibili.
 
+## Le proposte di traduzione
+
+La pagina Contributo trasmette i testi che proponi, le tue note, la lingua e la data. Non vengono chiesti né nome né indirizzo e-mail. Questi dati servono solo a migliorare le traduzioni, che è un nostro interesse legittimo ai sensi del GDPR.
+
+Gli altri visitatori non vedono le tue proposte. Sono conservate sul nostro server e cancellate al più tardi JOURS giorni dopo la ricezione. Un testo accettato può essere pubblicato in Chablais TV OS Light e su GitHub, dove resta. Non scrivere informazioni personali nelle tue proposte.
+
 ## I link
 
 I link a GitHub o ad altri siti ti portano fuori da questo. In quel caso valgono le loro regole. Un messaggio pubblicato su GitHub è di solito visibile a tutti.
 
 ## I tuoi diritti
 
-La legge svizzera sulla protezione dei dati (LPD) e, se ti trovi nell'Unione europea, il GDPR ti permettono di chiedere quali dati ti riguardano e di farli correggere o cancellare. Puoi anche rivolgerti all'autorità di protezione dei dati, in Svizzera l'IFPDT. A parte i messaggi del modulo, il sito non conserva nulla sui visitatori.
+La legge svizzera sulla protezione dei dati (LPD) e, se ti trovi nell'Unione europea, il GDPR ti permettono di chiedere quali dati ti riguardano e di farli correggere o cancellare. Puoi anche rivolgerti all'autorità di protezione dei dati, in Svizzera l'IFPDT. A parte i messaggi del modulo e le proposte di traduzione, il sito non conserva nulla sui visitatori.
 
 ## Che cosa copre questa pagina
 

@@ -459,3 +459,15 @@ body{padding-top:var(--h)}
 /* téléphone debout : la TV reste visible pendant qu'on descend vers la télécommande */
 @media(max-width:900px) and (orientation:portrait){.salon .tele:has(iframe){position:sticky;top:calc(var(--h) + 8px);z-index:2}.salon .mobile{height:clamp(430px,calc(100svh - var(--h) - 56.25vw - 20px),600px)}}
 @media(max-width:600px){.icones:not(.infos){grid-template-columns:1fr 1fr}.icones{gap:12px}}
+/* page Contribution */
+.contrib{max-width:900px}.contrib[hidden],.contrib [hidden]{display:none}
+.filtres{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:16px}
+.contact select{width:100%;padding:13px 16px;border:1.5px solid color-mix(in srgb,var(--encre) 55%,var(--fond));border-radius:12px;background:var(--fond);color:var(--encre);font:inherit;font-weight:400}
+.contact select:focus-visible{outline:3px solid var(--vert);outline-offset:1px}
+.textes{list-style:none;margin:0;padding:0}.textes li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 24px;align-items:center;padding:20px 0;border-top:1px solid var(--ligne)}
+.numero{display:block;margin-bottom:6px;font-size:.9rem;color:var(--gris)}
+.textes li.ouvert{grid-template-columns:minmax(0,1fr)}.textes li.ouvert>div:last-child{display:grid;gap:14px}
+.vus{display:grid;gap:8px}.vus p{white-space:pre-wrap;overflow-wrap:anywhere}.vus small{display:block;color:var(--gris);font-size:.88rem}.vus p:last-child{font-weight:620}.vus small{font-weight:400}
+.contrib textarea{min-height:0}.contrib .alerte{font-weight:620}.contrib .alerte:empty,.envoi p:empty{display:none}
+.envoi{display:grid;gap:18px;padding-top:26px;border-top:1px solid var(--ligne)}#k-pretes{font-weight:650}
+@media(max-width:620px){.filtres,.textes li{grid-template-columns:minmax(0,1fr)}}

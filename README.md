@@ -71,8 +71,10 @@ nouvelle version du site ; il ne dépend pas de la version de Chablais TV OS Lig
 ## Messages et gestion du site
 
 Une page privée, à part du site, s'ouvre sur `http://localhost:8089`. L'onglet **Messages** montre ceux de la page Contact.
+L'onglet **Traductions** montre les corrections proposées sur la page Contribution et les réunit dans un rapport à
+télécharger, pour les reporter dans les langues du système. Rien n'est publié tout seul.
 L'onglet **Site** montre la version et l'image ISO copiées, lance une vérification de GitHub, et ouvre ou ferme les pages
-Démo et Contact. Choisissez d'abord un mot de passe
+Démo, Contact et Contribution. Choisissez d'abord un mot de passe
 d'au moins 10 caractères (`MESSAGES_MOTDEPASSE` dans `.env`), puis relancez `docker compose up -d`.
 
 Par défaut, cette page ne s'ouvre que sur l'ordinateur où tourne le site. Pour y accéder depuis un autre appareil de votre

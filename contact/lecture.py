@@ -5,7 +5,7 @@ from http.server import BaseHTTPRequestHandler
 from pathlib import Path
 from urllib.parse import parse_qs, quote, urlsplit
 
-import messages
+import messages, traductions
 
 ICI, LOGO = Path(__file__).parent, Path(__file__).parent.parent / "site/static/logo.svg"
 VERSION = (ICI.parent / "VERSION").read_text(encoding="utf-8").strip()
@@ -33,7 +33,7 @@ def connexion(faux=False):
 
 def haut(ici):
     lien = lambda u, nom: f'<a href="{u}"{' aria-current="page"' if u == ici else ""}>{nom}</a>'
-    return f'''<div class="haut"><img src="/logo.svg" alt="" width="42" height="42"><nav>{lien("/", "Messages")}{lien("/site", "Site")}</nav><a class="b" href="{ici}">Actualiser</a><form method="post" action="/sortir"><button class="b">Se déconnecter</button></form></div>'''
+    return f'''<div class="haut"><img src="/logo.svg" alt="" width="42" height="42"><nav>{lien("/", "Messages")}{lien("/traductions", "Traductions")}{lien("/site", "Site")}</nav><a class="b" href="{ici}">Actualiser</a><form method="post" action="/sortir"><button class="b">Se déconnecter</button></form></div>'''
 
 
 def lire_json(f):
@@ -78,7 +78,8 @@ def gestion():
     return page(f'''{haut("/site")}<main><article><header><h2>Copie de GitHub</h2><p class="{"ok" if prete and not soucis else "faux"}">{"Prête" if prete and not soucis else "À surveiller"}</p></header>
 <dl>{infos}</dl><p class="note" role="status">{dit}</p>{soucis}<form method="post" action="/verifier"><button{" disabled" if encours else ""}>Vérifier GitHub maintenant</button></form></article>
 {interrupteur("demo", "Page Démo", demo + " Fermer la page éteint aussi les TV en cours d'utilisation.")}
-{interrupteur("contact", "Page Contact", "Fermée, elle n'accepte plus de messages. Ceux déjà reçus restent ici.")}</main>''', "Site", '<meta http-equiv="refresh" content="4">' if encours else "")
+{interrupteur("contact", "Page Contact", "Fermée, elle n'accepte plus de messages. Ceux déjà reçus restent ici.")}
+{interrupteur("contribution", "Page Contribution", "Fermée, elle n'accepte plus de propositions de traduction. Celles déjà reçues restent ici.")}</main>''', "Site", '<meta http-equiv="refresh" content="4">' if encours else "")
 
 
 def liste():
@@ -100,6 +101,21 @@ def liste():
 <main><p class="note">{"Aucun message pour l'instant." if not n else "1 message." if n == 1 else f"{n} messages."} Ils sont effacés après {messages.JOURS} jours.</p>{"".join(cartes)}</main>''')
 
 
+def propositions():
+    traductions.nettoyer()
+    tout, cartes = traductions.toutes(), []
+    ligne = lambda a, b: f"<dt>{a}</dt><dd>{e(b)}</dd>"
+    for _, p in tout[-100:][::-1]:
+        cartes.append(f'''<article><header><h2>{traductions.NOMS[p["langue"]]} · #{p["numero"]}</h2><p>{e(p["date"][8:10])}.{e(p["date"][5:7])}.{e(p["date"][:4])}</p></header>
+<dl class="avis">{ligne("Français", traductions.source(p["cle"]))}{ligne("Aujourd'hui", p["avant"]) if p["langue"] != "fr" else ""}{ligne("Proposition", p["texte"])}{ligne("Remarque", p["remarque"]) if p["remarque"] else ""}</dl></article>''')
+    n = len(tout)
+    suite = " Les 100 plus récentes sont affichées, le rapport les contient toutes." if n > 100 else ""
+    rapport = f'''<article><header><h2>Rapport</h2></header><p class="texte">Un fichier texte avec toutes les propositions. Une fois le fichier utilisé, effacez-les d'ici.</p>
+<footer><a class="b" href="/rapport" download="rapport-traductions.txt">Télécharger le rapport</a><details><summary>Effacer</summary><form method="post" action="/effacer-traductions"><input type="hidden" name="n" value="{e(tout[-1][0].stem)}"><button class="non">Oui, tout effacer</button></form></details></footer></article>''' if tout else ""
+    return page(f'''{haut("/traductions")}
+<main><p class="note">{"Aucune proposition." if not n else "1 proposition." if n == 1 else f"{n} propositions."}{suite} Chacune est effacée après {traductions.JOURS} jours.</p>{rapport}{"".join(cartes)}</main>''', "Traductions")
+
+
 class Lecture(BaseHTTPRequestHandler):
     timeout = 20
 
@@ -115,9 +131,12 @@ class Lecture(BaseHTTPRequestHandler):
         if self.path in ("/style.css", "/logo.svg"):
             f, genre = (ICI / "lecture.css", "text/css") if self.path == "/style.css" else (LOGO, "image/svg+xml")
             return self.rendre(200, f.read_bytes(), genre + "; charset=utf-8")
-        if self.path not in ("/", "/site"):
+        if self.path == "/rapport" and self.ouverte():
+            return self.rendre(200, traductions.rapport(), "text/plain; charset=utf-8")
+        pages = {"/": liste, "/traductions": propositions, "/site": gestion}
+        if self.path not in pages:
             return self.vers("/")
-        self.rendre(200, ((liste if self.path == "/" else gestion)() if self.ouverte() else connexion()).encode())
+        self.rendre(200, (pages[self.path]() if self.ouverte() else connexion()).encode())
 
     def do_POST(self):
         origine = self.headers.get("Origin")
@@ -148,10 +167,13 @@ class Lecture(BaseHTTPRequestHandler):
             return self.vers("/", "lecture=; Path=/; Max-Age=0")
         if jeton and self.path == "/effacer":
             messages.effacer(champ("n"))
+        if jeton and self.path == "/effacer-traductions":
+            traductions.effacer(champ("n"))
+            return self.vers("/traductions")
         if jeton and self.path == "/verifier":
             (REGLAGES / "verifier").touch()
             return self.vers("/site")
-        if jeton and self.path == "/regler" and champ("page") in ("demo", "contact"):
+        if jeton and self.path == "/regler" and champ("page") in ("demo", "contact", "contribution"):
             marque = REGLAGES / f'{champ("page")}-ferme'
             marque.touch() if champ("etat") == "fermer" else marque.unlink(missing_ok=True)
             return self.vers("/site")

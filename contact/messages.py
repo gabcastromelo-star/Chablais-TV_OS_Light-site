@@ -10,6 +10,8 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs
 
+import traductions
+
 DOSSIER = Path(os.environ.get("MESSAGES", "/messages"))
 REGLAGES = Path(os.environ.get("REGLAGES", "/reglages"))
 JOURS = max(1, int(os.environ.get("CONTACT_JOURS") or 180))
@@ -114,8 +116,11 @@ class Contact(BaseHTTPRequestHandler):
             taille = int(self.headers.get("Content-Length", ""))
         except ValueError:
             taille = 0
-        if self.headers.get("Sec-Fetch-Site", "same-origin") != "same-origin" or not 0 < taille <= TAILLE:
+        contribution = self.path == "/contribution/envoyer"
+        if self.headers.get("Sec-Fetch-Site", "same-origin") != "same-origin" or not 0 < taille <= (traductions.TAILLE if contribution else TAILLE):
             return self.repondre(400)
+        if contribution:                            # envoyé par contribution.js
+            return self.repondre(204 if traductions.recevoir(self.rfile.read(taille)) else 422)
         corps = self.rfile.read(taille)
         ok = recevoir(corps)
         if self.headers.get("X-Formulaire"):        # envoyé par contact.js, qui affiche le résultat
@@ -139,6 +144,7 @@ def chaque_jour():
     while True:
         try:
             nettoyer()
+            traductions.nettoyer()
         except OSError:
             pass
         time.sleep(86400)

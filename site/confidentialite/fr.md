@@ -13,7 +13,7 @@ Votre adresse IP sert à vous envoyer les pages et les fichiers. Le site ne l'en
 
 ## Cloudflare
 
-Ce site passe par Cloudflare, Inc., une société américaine qui le protège contre les robots et les attaques et qui en accélère l'affichage. Tout ce qui circule entre vous et le site passe par ses serveurs, y compris les messages du formulaire. Cloudflare voit donc votre adresse IP et des informations techniques, comme votre navigateur et les pages demandées, et peut les traiter dans d'autres pays, dont les États-Unis.
+Ce site passe par Cloudflare, Inc., une société américaine qui le protège contre les robots et les attaques et qui en accélère l'affichage. Tout ce qui circule entre vous et le site passe par ses serveurs, y compris les messages du formulaire et les propositions de traduction. Cloudflare voit donc votre adresse IP et des informations techniques, comme votre navigateur et les pages demandées, et peut les traiter dans d'autres pays, dont les États-Unis.
 
 Pour vérifier que vous n'êtes pas un robot, Cloudflare peut afficher une page de contrôle et déposer des cookies de sécurité, par exemple « cf_clearance ». Ils ne servent pas à la publicité. Cette protection est notre intérêt légitime au sens du RGPD. En savoir plus : [politique de confidentialité de Cloudflare](https://www.cloudflare.com/privacypolicy/).
 
@@ -29,13 +29,19 @@ Le formulaire transmet votre e-mail, votre message, la langue de la page, la dat
 
 Le message est gardé sur notre serveur ou envoyé à notre messagerie, dont le fournisseur peut le traiter pour nous, parfois dans un autre pays. Il est effacé au plus tard JOURS jours après sa réception. Vous pouvez demander son effacement plus tôt. N'y écrivez pas d'informations sensibles.
 
+## Les propositions de traduction
+
+La page Contribution transmet les textes que vous proposez, vos remarques, la langue et la date. Ni nom ni e-mail ne sont demandés. Ces données servent seulement à améliorer les traductions, ce qui est notre intérêt légitime au sens du RGPD.
+
+Les autres visiteurs ne voient pas vos propositions. Elles sont gardées sur notre serveur et effacées au plus tard JOURS jours après leur réception. Un texte accepté peut être publié dans Chablais TV OS Light et sur GitHub, où il reste. N'écrivez pas d'informations personnelles dans vos propositions.
+
 ## Les liens
 
 Les liens vers GitHub ou d'autres sites vous font quitter celui-ci. Leurs propres règles s'appliquent alors. Un message publié sur GitHub y est en général visible par tous.
 
 ## Vos droits
 
-La loi suisse sur la protection des données (LPD) et, si vous êtes dans l'Union européenne, le RGPD vous permettent de demander quelles données vous concernent, de les faire corriger ou effacer. Vous pouvez aussi vous adresser à l'autorité de protection des données, en Suisse le PFPDT. En dehors des messages du formulaire, le site ne garde rien sur ses visiteurs.
+La loi suisse sur la protection des données (LPD) et, si vous êtes dans l'Union européenne, le RGPD vous permettent de demander quelles données vous concernent, de les faire corriger ou effacer. Vous pouvez aussi vous adresser à l'autorité de protection des données, en Suisse le PFPDT. En dehors des messages du formulaire et des propositions de traduction, le site ne garde rien sur ses visiteurs.
 
 ## Ce que cette page couvre
 
